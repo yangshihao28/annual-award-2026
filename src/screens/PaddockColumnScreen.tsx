@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Sparkles } from 'lucide-react';
 import type { FriendProfile } from '../types/profile';
+import { DarkroomImage } from '../components/ui/DarkroomImage';
 import { EditorialStamp } from '../components/ui/EditorialStamp';
 import { MaskingTape, WavyUnderline } from '../components/ui/ZineDoodles';
 import { playCardFlip, playStamp } from '../utils/sfx';
@@ -95,14 +96,33 @@ export function PaddockColumnScreen({ profile }: PaddockColumnScreenProps) {
           <div className="flex items-stretch">
             {/* Main Left Pass Area */}
             <div className="min-w-0 flex-1 p-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="editorial-title text-[13px] font-bold text-[#1C1B19]">
-                  {paddock.passVenue}
-                </span>
+              <div className="flex items-start justify-between gap-2">
+                <div className="min-w-0 flex-1">
+                  <span className="editorial-title block text-[12.5px] leading-snug font-bold text-[#1C1B19]">
+                    {paddock.passVenue}
+                  </span>
+                  <p className="editorial-body mt-1 text-[11px] leading-[1.55] text-[#1C1B19]/85">
+                    {paddock.passCopy}
+                  </p>
+                </div>
+                {/* Crisp Moto Race Action Postage Stamp Thumbnail */}
+                <div className="w-[56px] shrink-0 overflow-hidden rounded-[2px] border border-[#1C1B19]/45 bg-[#E3DDD0] p-0.5 shadow-xs">
+                  <div className="aspect-[4/3] w-full overflow-hidden">
+                    <DarkroomImage
+                      src="./assets/friend2/chronicle-05.webp"
+                      alt="海湾越野摩托赛内场"
+                      aspectLabel="4:3"
+                      filenameHint="chronicle-05.webp"
+                      compact
+                      hideTopMeta
+                      className="h-full w-full"
+                    />
+                  </div>
+                  <span className="editorial-mono mt-0.5 block text-center text-[6.5px] text-[#706B62]">
+                    #19 KTM
+                  </span>
+                </div>
               </div>
-              <p className="editorial-body mt-1 text-[11.5px] leading-[1.6] text-[#1C1B19]/85">
-                {paddock.passCopy}
-              </p>
 
               {/* Blank Autograph Box -> Animated SVG Racer Cursive Signature */}
               <div className="relative mt-2.5 rounded-[2px] border border-dashed border-[rgba(28,27,25,0.28)] bg-[#F6F2EA] px-2.5 py-2">
@@ -238,16 +258,38 @@ export function PaddockColumnScreen({ profile }: PaddockColumnScreenProps) {
           <Sparkles className="h-3.5 w-3.5 text-[#D48A27]" strokeWidth={1.7} />
         </div>
 
-        <div className="mt-1 inline-block">
-          <h3 className="editorial-title text-[15px] font-bold text-[#1C1B19]">
-            {paddock.gatheringTitle}
-          </h3>
-          <WavyUnderline color="#C83E2B" className="h-1.5 w-full opacity-75" />
-        </div>
+        <div className="mt-1.5 flex items-center justify-between gap-2.5">
+          <div className="min-w-0 flex-1">
+            <div className="inline-block">
+              <h3 className="editorial-title text-[14.5px] font-bold text-[#1C1B19]">
+                {paddock.gatheringTitle}
+              </h3>
+              <WavyUnderline color="#C83E2B" className="h-1.5 w-full opacity-75" />
+            </div>
 
-        <p className="editorial-body mt-1.5 text-[12px] leading-[1.65] text-[#1C1B19]/88">
-          “{paddock.gatheringCopy}”
-        </p>
+            <p className="editorial-body mt-1 text-[11.5px] leading-[1.58] text-[#1C1B19]/88">
+              “{paddock.gatheringCopy}”
+            </p>
+          </div>
+
+          {/* Mini Press-Clipped Sweet Couple Snapshot */}
+          <div className="relative w-[90px] shrink-0 rotate-[1.5deg] rounded-[2px] border border-[#1C1B19]/25 bg-[#FCFBF8] p-1 pb-1.5 shadow-[0_4px_12px_rgba(28,27,25,0.09)]">
+            <div className="aspect-[4/3] w-full overflow-hidden bg-[#E3DDD0]">
+              <DarkroomImage
+                src="./assets/friend2/chronicle-04.webp"
+                alt="衢州街头狗粮实拍"
+                aspectLabel="4:3"
+                filenameHint="chronicle-04.webp"
+                compact
+                hideTopMeta
+                className="h-full w-full"
+              />
+            </div>
+            <span className="editorial-mono mt-1 block text-center text-[6.8px] font-medium text-[#C83E2B]">
+              糖分 999% ★
+            </span>
+          </div>
+        </div>
 
         <div className="mt-2 flex items-center justify-between border-t border-dashed border-[rgba(28,27,25,0.16)] pt-1.5">
           <span className="editorial-mono text-[8px] text-[#706B62]">

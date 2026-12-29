@@ -173,10 +173,10 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
 
         {/* Bottom Barcode & Solid Sunlit-Amber Offset Unseal CTA */}
         <div className="relative z-10 shrink-0 border-t-2 border-[#1C1B19]/18 pt-3">
-          <div className="flex items-end justify-between gap-3">
-            <div className="flex flex-col gap-1">
-              <Barcode color="#1C1B19" width={78} height={20} />
-              <span className="editorial-mono text-[8.5px] text-[#706B62]">
+          <div className="flex items-end justify-between gap-2">
+            <div className="flex min-w-0 flex-col gap-1">
+              <Barcode color="#1C1B19" width={72} height={20} />
+              <span className="editorial-mono whitespace-nowrap text-[8px] text-[#706B62]">
                 2025.09 — 2026.12 · NIKON Z
               </span>
             </div>
@@ -184,12 +184,12 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
             <button
               type="button"
               onClick={onUnseal}
-              className="group relative flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[#1C1B19] bg-[#1C1B19] px-4 py-2 text-[#FCFBF8] shadow-[3px_3px_0px_#D48A27] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5"
+              className="group relative flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center whitespace-nowrap rounded-[2px] border border-[#1C1B19] bg-[#1C1B19] px-3.5 py-2 text-[#FCFBF8] shadow-[3px_3px_0px_#D48A27] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5"
             >
-              <span className="editorial-title text-[12.5px] font-bold tracking-[0.08em]">
+              <span className="editorial-title text-[12px] font-bold tracking-[0.06em]">
                 翻开阳光特刊
               </span>
-              <span className="editorial-mono ml-1.5 text-[9.5px] font-medium text-[#F5C569]">
+              <span className="editorial-mono ml-1.5 text-[9px] font-medium text-[#F5C569]">
                 · UNSEAL ☀
               </span>
             </button>
