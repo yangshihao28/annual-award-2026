@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-serif-cn: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans-cn: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-serif-cn: 'Noto Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+  --font-sans-cn: 'Noto Sans SC', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --dark-bg: #0e0e0d;
+  --dark-fg: #ede9e0;
+  --dark-muted: #8e897f;
+  --dark-line: rgba(237, 233, 224, 0.14);
+
+  --light-bg: #f3efe6;
+  --light-fg: #161614;
+  --light-muted: #6e6a62;
+  --light-line: rgba(22, 22, 20, 0.14);
+
+  --accent-vermilion: #cc3a28;
+  --accent-gold: #c4a472;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: #0e0e0d;
+  color: #ede9e0;
+  font-family: var(--font-sans-cn);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.magazine-desk {
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #0e0e0d;
+}
+
+.magazine-viewport {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+@media (min-width: 481px) {
+  html,
+  body,
+  #root,
+  .magazine-desk {
+    background-color: #181816;
+  }
+
+  .magazine-viewport {
+    max-width: 430px;
+    max-height: 880px;
+    border: 1px solid rgba(237, 233, 224, 0.12);
+    box-shadow:
+      0 28px 72px rgba(0, 0, 0, 0.56),
+      0 2px 10px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.editorial-title {
+  font-family: var(--font-serif-cn);
+  letter-spacing: 0.06em;
+}
+
+.editorial-body {
+  font-family: var(--font-sans-cn);
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+.editorial-mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-callout {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+}
+
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Tactile editorial print paper & darkroom cutting-mat backgrounds */
+.bg-archival-dots {
+  background-color: #f3efe6;
+  background-image: radial-gradient(rgba(22, 22, 20, 0.085) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.bg-darkroom-grid {
+  background-color: #0e0e0d;
+  background-image:
+    linear-gradient(to right, rgba(237, 233, 224, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(237, 233, 224, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
