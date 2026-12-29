@@ -85,7 +85,7 @@ export default function App() {
 
     const audio = audioRef.current;
     if (audio) {
-      audio.volume = 0.55;
+      audio.volume = 0.92;
       audio
         .play()
         .then(() => {
@@ -161,7 +161,9 @@ export default function App() {
         ref={audioRef}
         src={profile.bgmSrc}
         loop
-        preload="metadata"
+        playsInline
+        preload="auto"
+        onLoadedMetadata={() => setAudioAvailable(true)}
         onCanPlay={() => setAudioAvailable(true)}
         onError={() => {
           setAudioAvailable(false);

@@ -5,7 +5,7 @@ export const friend2Profile: FriendProfile = {
   issueNumber: 'ISSUE NO.04',
   recipientName: 'TO: 李雅琪 · MISS YAQI',
   senderCredit: '我为你整理的 2026 尼康同门年度特刊',
-  bgmSrc: './assets/friend2/bgm.mp3',
+  bgmSrc: './assets/friend2/bgm.mp3?v=2',
   bgmTitle: 'Golden Roadtrip Groove',
   theme: {
     accentGold: '#D48A27',

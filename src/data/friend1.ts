@@ -5,7 +5,7 @@ export const friend1Profile: FriendProfile = {
   issueNumber: 'ISSUE NO.03',
   recipientName: 'TO: 刘嘉欣 · MISS JIAXIN',
   senderCredit: '我为你拍下并整理的 2026 年度特刊',
-  bgmSrc: './assets/friend1/bgm.mp3',
+  bgmSrc: './assets/friend1/bgm.mp3?v=2',
   bgmTitle: 'Sunlit Blossom Waltz',
   theme: {
     accentGold: '#B5945B',
