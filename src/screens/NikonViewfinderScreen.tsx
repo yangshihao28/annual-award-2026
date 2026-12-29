@@ -54,7 +54,7 @@ export function NikonViewfinderScreen({ profile }: NikonViewfinderScreenProps) {
   };
 
   return (
-    <div className="bg-paper-oatmeal relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3 text-[#1C1B19]">
+    <div className="bg-sunlit-honey relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3 text-[#1C1B19]">
       {/* Faint background focal length watermark */}
       <span
         aria-hidden="true"

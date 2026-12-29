@@ -11,7 +11,10 @@ import { DarkroomImage } from '../ui/DarkroomImage';
 import {
   ButterflyDoodle,
   CertificateCorner,
+  EnfjSwordKnightDoodle,
   JiaxinLuckyTag,
+  SunburstDoodle,
+  SwordDivider,
 } from '../ui/ZineDoodles';
 
 interface HoloCardProps {
@@ -121,29 +124,42 @@ export function HoloCard({ profile, isFlipped, onToggleFlip }: HoloCardProps) {
           >
             <div
               className="relative flex h-full w-full flex-col justify-between px-4 py-3 text-[#1C1B19]"
-              style={{ border: `1px solid ${accentGold}75` }}
+              style={{
+                border: isJiaxin
+                  ? `1px solid ${accentGold}75`
+                  : '1.5px solid rgba(47,107,79,0.5)',
+              }}
             >
-              {/* Embossed corner flourishes */}
-              <CertificateCorner color={accentGold} className="pointer-events-none absolute top-1.5 left-1.5 h-4 w-4" />
-              <CertificateCorner color={accentGold} className="pointer-events-none absolute top-1.5 right-1.5 h-4 w-4 rotate-90" />
-              <CertificateCorner color={accentGold} className="pointer-events-none absolute bottom-1.5 left-1.5 h-4 w-4 -rotate-90" />
-              <CertificateCorner color={accentGold} className="pointer-events-none absolute right-1.5 bottom-1.5 h-4 w-4 rotate-180" />
+              {/* Embossed corner flourishes (gold for friend1, forest-green + sun for friend2) */}
+              <CertificateCorner color={isJiaxin ? accentGold : '#2F6B4F'} className="pointer-events-none absolute top-1.5 left-1.5 h-4 w-4" />
+              <CertificateCorner color={isJiaxin ? accentGold : '#2F6B4F'} className="pointer-events-none absolute top-1.5 right-1.5 h-4 w-4 rotate-90" />
+              <CertificateCorner color={isJiaxin ? accentGold : '#2F6B4F'} className="pointer-events-none absolute bottom-1.5 left-1.5 h-4 w-4 -rotate-90" />
+              <CertificateCorner color={isJiaxin ? accentGold : '#2F6B4F'} className="pointer-events-none absolute right-1.5 bottom-1.5 h-4 w-4 rotate-180" />
 
               {/* Top Plaque Header */}
               <div className="shrink-0 text-center">
                 <span
                   className="editorial-mono block text-[8.5px] font-medium tracking-[0.2em]"
-                  style={{ color: accentGold }}
+                  style={{ color: isJiaxin ? accentGold : '#2F6B4F' }}
                 >
-                  2026 ANNUAL AWARD
+                  {isJiaxin ? '2026 ANNUAL AWARD' : '☀ 2026 ENFJ SUNSHINE AWARD'}
                 </span>
-                <div className="mt-1 flex items-center justify-center gap-1.5">
-                  <span className="h-[1px] w-5 bg-[#1C1B19]/20" />
-                  <span className="editorial-mono text-[8px] text-[#706B62]">
-                    {profile.recipientName}
-                  </span>
-                  <span className="h-[1px] w-5 bg-[#1C1B19]/20" />
-                </div>
+                {isJiaxin ? (
+                  <div className="mt-1 flex items-center justify-center gap-1.5">
+                    <span className="h-[1px] w-5 bg-[#1C1B19]/20" />
+                    <span className="editorial-mono text-[8px] text-[#706B62]">
+                      {profile.recipientName}
+                    </span>
+                    <span className="h-[1px] w-5 bg-[#1C1B19]/20" />
+                  </div>
+                ) : (
+                  <div className="mt-0.5 flex flex-col items-center">
+                    <SwordDivider color="#D48A27" className="h-2.5 w-28" />
+                    <span className="editorial-mono text-[8px] font-medium text-[#706B62]">
+                      {profile.recipientName}
+                    </span>
+                  </div>
+                )}
               </div>
 
               {/* Center Portrait Frame */}
@@ -160,10 +176,24 @@ export function HoloCard({ profile, isFlipped, onToggleFlip }: HoloCardProps) {
                     compact
                     className="h-full w-full"
                   />
-                  <ButterflyDoodle
-                    color={accentGold}
-                    className="pointer-events-none absolute -top-2.5 -right-3 h-6 w-7 rotate-[14deg]"
-                  />
+                  {isJiaxin ? (
+                    <ButterflyDoodle
+                      color={accentGold}
+                      className="pointer-events-none absolute -top-2.5 -right-3 h-6 w-7 rotate-[14deg]"
+                    />
+                  ) : (
+                    <>
+                      <SunburstDoodle
+                        spin
+                        color="#D48A27"
+                        className="pointer-events-none absolute -top-3.5 -left-3.5 h-8 w-8 rounded-full bg-[#FCFBF8]/90"
+                      />
+                      <EnfjSwordKnightDoodle
+                        color="#2F6B4F"
+                        className="pointer-events-none absolute -right-4 -bottom-2.5 h-10 w-10"
+                      />
+                    </>
+                  )}
                 </div>
               </div>
 
@@ -179,13 +209,18 @@ export function HoloCard({ profile, isFlipped, onToggleFlip }: HoloCardProps) {
                   {award.titleSub}
                 </p>
                 <div className="mt-1.5 flex justify-center">
-                  <JiaxinLuckyTag
-                    label={
-                      isJiaxin ? '2027 OFFER & 加薪++' : '2027 千杯不醉 · 顺遂灿烂'
-                    }
-                    variant="gold"
-                    className="scale-95"
-                  />
+                  {isJiaxin ? (
+                    <JiaxinLuckyTag
+                      label="2027 OFFER & 加薪++"
+                      variant="gold"
+                      className="scale-95"
+                    />
+                  ) : (
+                    <span className="editorial-mono inline-flex items-center gap-1 rounded-[2px] border border-[#2F6B4F] bg-[#2F6B4F] px-2 py-0.5 text-[8.5px] font-medium text-[#FCFBF8]">
+                      <span>⚔</span>
+                      <span>宝剑哥 · 小太阳酒神</span>
+                    </span>
+                  )}
                 </div>
               </div>
 
@@ -231,25 +266,35 @@ export function HoloCard({ profile, isFlipped, onToggleFlip }: HoloCardProps) {
             />
           </div>
 
-          {/* BACK FACE · WARM LETTERPRESS LINED STATIONERY */}
+          {/* BACK FACE · STATIONERY (Horizontal Ruled for friend1, Sunlit Vertical Margin for friend2) */}
           <div
             className="backface-hidden rotate-y-180 absolute inset-0 overflow-hidden rounded-[2px] bg-[#F9F6F0] p-[5px] shadow-[0_18px_46px_rgba(28,27,25,0.14)]"
             style={{ border: `1.5px solid ${accentGold}` }}
           >
             <div
-              className="bg-stationery-lined relative flex h-full w-full flex-col justify-between px-4 py-3.5 text-[#1C1B19]"
-              style={{ border: `1px solid ${accentGold}55` }}
+              className={`relative flex h-full w-full flex-col justify-between px-4 py-3.5 text-[#1C1B19] ${
+                isJiaxin ? 'bg-stationery-lined' : 'bg-stationery-sunlit pl-6'
+              }`}
+              style={{
+                border: isJiaxin
+                  ? `1px solid ${accentGold}55`
+                  : '1px solid rgba(47,107,79,0.45)',
+              }}
             >
               {/* Letter Header */}
               <div className="shrink-0 border-b border-[rgba(28,27,25,0.14)] pb-2">
                 <div className="flex items-center justify-between">
                   <span
                     className="editorial-mono text-[8.5px] font-medium"
-                    style={{ color: accentGold }}
+                    style={{ color: isJiaxin ? accentGold : '#2F6B4F' }}
                   >
-                    POSTSCRIPT · 致 2027
+                    {isJiaxin ? 'POSTSCRIPT · 致 2027' : '☀ POSTSCRIPT · 致 2027'}
                   </span>
-                  <ButterflyDoodle color={accentGold} className="h-4 w-5 opacity-85" />
+                  {isJiaxin ? (
+                    <ButterflyDoodle color={accentGold} className="h-4 w-5 opacity-85" />
+                  ) : (
+                    <SunburstDoodle color="#D48A27" className="h-5 w-5" />
+                  )}
                 </div>
                 <h4 className="editorial-title mt-1 text-[13px] font-bold text-[#1C1B19]">
                   {award.letterTitle}

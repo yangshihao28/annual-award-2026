@@ -15,6 +15,7 @@ interface MagazineShellProps {
   currentIndex: number;
   onNavigate: (index: number) => void;
   accentColor: string;
+  edition?: 'infp' | 'enfj';
   audioAvailable: boolean;
   isPlaying: boolean;
   onToggleAudio: () => void;
@@ -27,6 +28,7 @@ export function MagazineShell({
   currentIndex,
   onNavigate,
   accentColor,
+  edition = 'infp',
   audioAvailable,
   isPlaying,
   onToggleAudio,
@@ -34,15 +36,22 @@ export function MagazineShell({
   children,
 }: MagazineShellProps) {
   const isCover = currentIndex === 0;
+  const isEnfj = edition === 'enfj';
   const currentScreen = screens[currentIndex] ?? screens[0];
-  const isOatmeal = currentScreen.paper === 'oatmeal';
+  const isHeavy = currentScreen.paper === 'oatmeal';
   const totalScreens = screens.length;
   const pageDisplay = `${String(currentIndex + 1).padStart(2, '0')} / ${String(
     totalScreens
   ).padStart(2, '0')}`;
   const progressRatio = (currentIndex + 1) / totalScreens;
 
-  const surfaceClass = isOatmeal ? 'bg-[#EAE4D9]' : 'bg-[#F6F2EA]';
+  const surfaceClass = isEnfj
+    ? isHeavy
+      ? 'bg-[#F2E8D5]'
+      : 'bg-[#FBF6EC]'
+    : isHeavy
+      ? 'bg-[#EAE4D9]'
+      : 'bg-[#F6F2EA]';
 
   const handlePrev = () => {
     if (currentIndex > 0) {
@@ -75,7 +84,9 @@ export function MagazineShell({
               animate={{ y: '0%' }}
               exit={{ y: '-100%' }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 z-20 h-full w-full overflow-hidden bg-[#EAE4D9] text-[#1C1B19]"
+              className={`absolute inset-0 z-20 h-full w-full overflow-hidden text-[#1C1B19] ${
+                isEnfj ? 'bg-[#F2E8D5]' : 'bg-[#EAE4D9]'
+              }`}
             >
               {coverNode}
             </motion.div>
@@ -84,14 +95,30 @@ export function MagazineShell({
 
         {/* Sunlit Editorial Header Bar (Screens 01 - 07) */}
         <header
-          className={`relative z-10 flex h-11 shrink-0 items-center justify-between border-b border-[rgba(28,27,25,0.14)] px-5 transition-colors duration-400 ${surfaceClass}`}
+          className={`relative z-10 flex h-11 shrink-0 items-center justify-between border-b px-5 transition-colors duration-400 ${
+            isEnfj
+              ? 'border-[#1C1B19]/20'
+              : 'border-[rgba(28,27,25,0.14)]'
+          } ${surfaceClass}`}
         >
           <div className="flex items-center gap-2">
+            {isEnfj && (
+              <span
+                aria-hidden="true"
+                className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#D48A27]/18 text-[10px] text-[#D48A27]"
+              >
+                ☀
+              </span>
+            )}
             <span className="editorial-mono text-[10px] font-medium tracking-[0.14em] text-[#1C1B19]">
               {pageDisplay}
             </span>
             <span className="editorial-mono text-[10px] text-[#706B62]">·</span>
-            <span className="editorial-mono text-[10px] text-[#706B62]">
+            <span
+              className={`editorial-mono text-[10px] ${
+                isEnfj ? 'font-medium text-[#2F6B4F]' : 'text-[#706B62]'
+              }`}
+            >
               {currentScreen.label}
             </span>
           </div>
@@ -109,7 +136,11 @@ export function MagazineShell({
               {[0, 1, 2].map((barIdx) => (
                 <motion.span
                   key={barIdx}
-                  className="block w-[1.5px] origin-bottom bg-[#1C1B19]"
+                  className="block w-[1.5px] origin-bottom"
+                  style={{
+                    backgroundColor:
+                      isEnfj && isPlaying ? '#2F6B4F' : '#1C1B19',
+                  }}
                   animate={
                     isPlaying
                       ? {
@@ -137,7 +168,7 @@ export function MagazineShell({
             </button>
           ) : (
             <span className="editorial-mono text-[9px] text-[#706B62]">
-              2026 ANNUAL
+              {isEnfj ? 'ENFJ · NO.04' : '2026 ANNUAL'}
             </span>
           )}
 
@@ -157,7 +188,7 @@ export function MagazineShell({
           <AnimatePresence mode="wait">
             {!isCover && (
               <motion.section
-                key={`screen-${currentIndex}`}
+                key={`screen-${edition}-${currentIndex}`}
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
@@ -174,7 +205,11 @@ export function MagazineShell({
         {!isCover && (
           <nav
             aria-label="特刊翻页导航"
-            className={`relative z-10 flex h-14 shrink-0 items-center justify-between border-t border-[rgba(28,27,25,0.14)] px-4 transition-colors duration-400 ${surfaceClass}`}
+            className={`relative z-10 flex h-14 shrink-0 items-center justify-between border-t px-4 transition-colors duration-400 ${
+              isEnfj
+                ? 'border-[#1C1B19]/20'
+                : 'border-[rgba(28,27,25,0.14)]'
+            } ${surfaceClass}`}
           >
             <button
               type="button"
@@ -197,15 +232,29 @@ export function MagazineShell({
                     onClick={() => onNavigate(s.index)}
                     className="flex h-[32px] cursor-pointer items-center justify-center px-0.5"
                   >
-                    <span
-                      className="block h-[3px] transition-all duration-300"
-                      style={{
-                        width: isActive ? '16px' : '4px',
-                        backgroundColor: isActive
-                          ? accentColor
-                          : 'rgba(28, 27, 25, 0.22)',
-                      }}
-                    />
+                    {isEnfj ? (
+                      <span
+                        className="block transition-all duration-300"
+                        style={{
+                          width: isActive ? '8px' : '5px',
+                          height: isActive ? '8px' : '5px',
+                          transform: isActive ? 'rotate(45deg)' : 'rotate(0deg)',
+                          backgroundColor: isActive
+                            ? '#D48A27'
+                            : 'rgba(47, 107, 79, 0.28)',
+                        }}
+                      />
+                    ) : (
+                      <span
+                        className="block h-[3px] transition-all duration-300"
+                        style={{
+                          width: isActive ? '16px' : '4px',
+                          backgroundColor: isActive
+                            ? accentColor
+                            : 'rgba(28, 27, 25, 0.22)',
+                        }}
+                      />
+                    )}
                   </button>
                 );
               })}

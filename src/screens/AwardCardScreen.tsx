@@ -7,8 +7,10 @@ import { HoloCard } from '../components/award/HoloCard';
 import { ExportPoster } from '../components/award/ExportPoster';
 import {
   ButterflyDoodle,
+  EnfjSwordKnightDoodle,
   RotatingSeal,
   SparkleCluster,
+  SunburstDoodle,
 } from '../components/ui/ZineDoodles';
 import { playCardFlip, playPop } from '../utils/sfx';
 
@@ -53,7 +55,11 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
   };
 
   return (
-    <div className="bg-paper-oatmeal relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 text-[#1C1B19]">
+    <div
+      className={`relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 text-[#1C1B19] ${
+        isJiaxin ? 'bg-paper-oatmeal' : 'bg-sunlit-honey'
+      }`}
+    >
       {/* Soft Sunlit Warm Halo Behind Pearl Collector Card */}
       <div
         aria-hidden="true"
@@ -91,22 +97,38 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
         ringText={
           isJiaxin
             ? '★ 2027 OFFER 收割机 · 祝你一路持续加薪 · '
-            : '★ 2027 千杯不醉酒神 · 敬热闹与义气 · '
+            : '☀ 2027 ENFJ 小太阳 · 宝剑哥千杯不醉 · '
         }
-        centerTop={isJiaxin ? '加薪' : '酒神'}
+        centerTop={isJiaxin ? '加薪' : '☀ 酒神'}
         centerBottom="2027"
-        color={accentGold}
+        color={isJiaxin ? accentGold : '#2F6B4F'}
         size={82}
         className="absolute right-1 bottom-16 z-0 opacity-75"
       />
-      <SparkleCluster
-        color={accentGold}
-        className="pointer-events-none absolute top-20 left-2 z-0 h-8 w-8 opacity-75"
-      />
-      <ButterflyDoodle
-        color="#C83E2B"
-        className="pointer-events-none absolute bottom-20 left-2 z-0 h-8 w-9 -rotate-[16deg] opacity-55"
-      />
+      {isJiaxin ? (
+        <>
+          <SparkleCluster
+            color={accentGold}
+            className="pointer-events-none absolute top-20 left-2 z-0 h-8 w-8 opacity-75"
+          />
+          <ButterflyDoodle
+            color="#C83E2B"
+            className="pointer-events-none absolute bottom-20 left-2 z-0 h-8 w-9 -rotate-[16deg] opacity-55"
+          />
+        </>
+      ) : (
+        <>
+          <SunburstDoodle
+            spin
+            color="#D48A27"
+            className="pointer-events-none absolute top-14 left-1 z-0 h-14 w-14 opacity-55"
+          />
+          <EnfjSwordKnightDoodle
+            color="#2F6B4F"
+            className="pointer-events-none absolute bottom-16 left-1 z-0 h-12 w-12 opacity-65"
+          />
+        </>
+      )}
 
       {/* Top Section Header */}
       <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-[rgba(28,27,25,0.14)] pb-2">

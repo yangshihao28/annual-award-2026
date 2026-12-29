@@ -162,3 +162,37 @@ body,
     rgba(28, 27, 25, 0.07) 24px
   );
 }
+
+/* Edition 2 (ENFJ 宝剑哥 & 小太阳) warmer sunlit honey-cream stocks */
+.bg-sunlit-cream {
+  background-color: #fbf6ec;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0px,
+    transparent 18px,
+    rgba(212, 138, 39, 0.045) 18px,
+    rgba(212, 138, 39, 0.045) 19px
+  );
+}
+
+.bg-sunlit-honey {
+  background-color: #f2e8d5;
+  background-image: radial-gradient(
+    circle at 86% 12%,
+    rgba(212, 138, 39, 0.14) 0%,
+    transparent 44%
+  );
+}
+
+.bg-stationery-sunlit {
+  background-color: #fffdf7;
+  background-image: linear-gradient(
+    to right,
+    rgba(212, 138, 39, 0.18) 0px,
+    rgba(212, 138, 39, 0.18) 2px,
+    transparent 2px
+  );
+  background-position: 14px 0;
+  background-repeat: no-repeat;
+}
+

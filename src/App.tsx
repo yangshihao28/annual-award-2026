@@ -177,6 +177,7 @@ export default function App() {
         currentIndex={currentIndex}
         onNavigate={handleNavigate}
         accentColor={accentColor}
+        edition={profile.slug === 'friend2' ? 'enfj' : 'infp'}
         audioAvailable={audioAvailable}
         isPlaying={isPlaying}
         onToggleAudio={handleToggleAudio}

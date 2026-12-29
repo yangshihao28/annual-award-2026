@@ -5,7 +5,9 @@ import { DarkroomImage } from '../ui/DarkroomImage';
 import {
   ButterflyDoodle,
   CertificateCorner,
+  EnfjSwordKnightDoodle,
   JiaxinLuckyTag,
+  SunburstDoodle,
 } from '../ui/ZineDoodles';
 
 interface ExportPosterProps {
@@ -96,10 +98,23 @@ export const ExportPoster = forwardRef<HTMLDivElement, ExportPosterProps>(
                 compact
                 className="h-full w-full"
               />
-              <ButterflyDoodle
-                color={accentGold}
-                className="absolute -top-3 -right-3.5 h-7 w-8 rotate-[14deg]"
-              />
+              {isJiaxin ? (
+                <ButterflyDoodle
+                  color={accentGold}
+                  className="absolute -top-3 -right-3.5 h-7 w-8 rotate-[14deg]"
+                />
+              ) : (
+                <>
+                  <SunburstDoodle
+                    color="#D48A27"
+                    className="absolute -top-4 -left-4 h-9 w-9 rounded-full bg-[#FCFBF8]"
+                  />
+                  <EnfjSwordKnightDoodle
+                    color="#2F6B4F"
+                    className="absolute -right-4 -bottom-3 h-11 w-11"
+                  />
+                </>
+              )}
             </div>
 
             {/* Titles */}

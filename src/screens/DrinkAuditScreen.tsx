@@ -205,7 +205,11 @@ export function DrinkAuditScreen({ profile }: DrinkAuditScreenProps) {
   const liquidTopColor = isBottomless ? '#E5A63E' : '#C83E2B';
 
   return (
-    <div className="bg-paper-ivory relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 text-[#1C1B19]">
+    <div
+      className={`relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 text-[#1C1B19] ${
+        isBottomless ? 'bg-sunlit-cream' : 'bg-paper-ivory'
+      }`}
+    >
       {/* Faint giant background percentage */}
       <span
         aria-hidden="true"
@@ -221,7 +225,7 @@ export function DrinkAuditScreen({ profile }: DrinkAuditScreenProps) {
             {drinkAudit.kicker ?? 'FIELD AUDIT · ALCOHOL TOLERANCE'}
           </span>
           <span className="editorial-mono shrink-0 -rotate-1 rounded-[2px] border border-[#1C1B19]/25 bg-[#FCFBF8] px-1.5 py-0.5 text-[8px] text-[#1C1B19]">
-            {isBottomless ? 'GRAGAS · SHANDONG' : 'SUBJECT: 你 · JIAXIN'}
+            {isBottomless ? '⚔ ENFJ 宝剑哥 · 山东酒神' : 'SUBJECT: 你 · JIAXIN'}
           </span>
         </div>
 

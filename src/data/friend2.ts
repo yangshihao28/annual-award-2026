@@ -15,13 +15,13 @@ export const friend2Profile: FriendProfile = {
   columnMode: 'paddock-vip',
   cover: {
     image: './assets/friend2/cover.webp',
-    subtitle: 'FOR 李雅琪 · NIKON & ENFJ SUNSHINE',
+    subtitle: 'ENFJ 宝剑哥 · 小太阳年度特刊',
     archiveCode: 'YAQI-ARCHIVE · 2025—2026',
   },
   profile: {
-    headline: '热情灿烂，宰相肚里都是酒的山东 ENFJ',
+    headline: '热情灿烂，宰相肚里都是酒的 ENFJ 宝剑哥',
     subhead:
-      '认识你才一年多，一起刷过的副本密度却高得离谱——同门尼康、打鸟大赛、海湾赛道内场、千杯不醉，这份爽快和义气我必须给你单开一本特刊！',
+      '认识你才一年多，一起刷过的副本密度却高得离谱——同门尼康、打鸟大赛、海湾赛道内场、千杯不醉，不愧是仗义满格的 ENFJ 宝剑哥 & 聚会小太阳！',
     firstImpression: {
       label: '01 · 硬核尼康拍档',
       tags: ['同门 Nikon', '线下硬核试长焦', '上海观鸟大赛选手', '说走就走的旅友'],
@@ -37,7 +37,7 @@ export const friend2Profile: FriendProfile = {
       image: './assets/friend2/profile-party.webp',
     },
     editorialNote:
-      'ARCHIVE NOTE: 同为尼康党 + 山东 ENFJ 酒神，这含金量谁看了不喊一句“来喝一杯吗”！',
+      'ARCHIVE NOTE: 别人出游靠攻略，你靠 ENFJ 宝剑哥仗义与小太阳气场——同门尼康 + 山东千杯不醉，含金量拉满！',
   },
   chronicle: [
     {

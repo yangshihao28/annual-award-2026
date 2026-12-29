@@ -646,3 +646,162 @@ export function CheersBurstDoodle({
     </svg>
   );
 }
+
+/** Radiant mid-century Risograph Little Sun (ENFJ 小太阳) */
+export function SunburstDoodle({
+  className = '',
+  color = '#D48A27',
+  spin = false,
+}: DoodleProps & { spin?: boolean }) {
+  const svg = (
+    <svg viewBox="0 0 64 64" fill="none" aria-hidden="true" className="h-full w-full">
+      {/* Warm center disc with tiny joyful face */}
+      <circle
+        cx="32"
+        cy="32"
+        r="12"
+        fill="#FFF8E7"
+        stroke={color}
+        strokeWidth="1.8"
+      />
+      <circle cx="28" cy="30.5" r="1.2" fill="#1C1B19" />
+      <circle cx="36" cy="30.5" r="1.2" fill="#1C1B19" />
+      <path
+        d="M28.5 34.5C29.8 36.4 34.2 36.4 35.5 34.5"
+        stroke="#C83E2B"
+        strokeWidth="1.35"
+        strokeLinecap="round"
+      />
+      {/* 12 alternating long & short radiant sunbeams */}
+      {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg, idx) => {
+        const rad = (deg * Math.PI) / 180;
+        const r1 = 16;
+        const r2 = idx % 2 === 0 ? 28 : 22.5;
+        const x1 = 32 + Math.cos(rad) * r1;
+        const y1 = 32 + Math.sin(rad) * r1;
+        const x2 = 32 + Math.cos(rad) * r2;
+        const y2 = 32 + Math.sin(rad) * r2;
+        return (
+          <line
+            key={deg}
+            x1={x1.toFixed(1)}
+            y1={y1.toFixed(1)}
+            x2={x2.toFixed(1)}
+            y2={y2.toFixed(1)}
+            stroke={idx % 2 === 0 ? color : '#2F6B4F'}
+            strokeWidth={idx % 2 === 0 ? '1.8' : '1.3'}
+            strokeLinecap="round"
+          />
+        );
+      })}
+    </svg>
+  );
+
+  if (spin) {
+    return (
+      <motion.div
+        aria-hidden="true"
+        animate={{ rotate: 360 }}
+        transition={{ duration: 36, repeat: Infinity, ease: 'linear' }}
+        className={`pointer-events-none select-none ${className}`}
+      >
+        {svg}
+      </motion.div>
+    );
+  }
+
+  return (
+    <div aria-hidden="true" className={`pointer-events-none select-none ${className}`}>
+      {svg}
+    </div>
+  );
+}
+
+/** Playful editorial ink illustration of ENFJ "宝剑哥" (16P Protagonist raising a hero sword!) */
+export function EnfjSwordKnightDoodle({
+  className = '',
+  color = '#2F6B4F',
+}: DoodleProps) {
+  return (
+    <svg viewBox="0 0 68 64" fill="none" aria-hidden="true" className={className}>
+      {/* Gleaming Hero Sword held high on the right */}
+      <path
+        d="M49 7L51.5 29L46.5 29L49 7Z"
+        fill="#FFF8E7"
+        stroke="#1C1B19"
+        strokeWidth="1.4"
+        strokeLinejoin="round"
+      />
+      <line x1="49" y1="12" x2="49" y2="28" stroke="#D48A27" strokeWidth="1" />
+      {/* Sword crossguard & pommel */}
+      <path d="M41.5 29H56.5" stroke="#D48A27" strokeWidth="2.4" strokeLinecap="round" />
+      <line x1="49" y1="29" x2="49" y2="36" stroke="#1C1B19" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="49" cy="37" r="1.8" fill="#D48A27" />
+
+      {/* Sparkling glint near sword tip */}
+      <path
+        d="M59 8L60 11.5L63.5 12.5L60 13.5L59 17L58 13.5L54.5 12.5L58 11.5L59 8Z"
+        fill="#D48A27"
+      />
+      <circle cx="40" cy="11" r="1.5" fill="#C83E2B" />
+
+      {/* Fluttering hero cape behind character */}
+      <path
+        d="M25 27C16 29 11 38 9 48C15 47 21 44 25 41"
+        fill={color}
+        fillOpacity="0.18"
+        stroke={color}
+        strokeWidth="1.4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* Cheerful ENFJ Protagonist head & hair */}
+      <circle cx="29" cy="19" r="6.8" fill="#FFFDF8" stroke="#1C1B19" strokeWidth="1.5" />
+      <path
+        d="M23 17C24 12.5 33 11.5 35.5 16.5"
+        stroke="#1C1B19"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+      <circle cx="27.2" cy="19" r="0.95" fill="#1C1B19" />
+      <circle cx="31.5" cy="19" r="0.95" fill="#1C1B19" />
+      <path d="M27.5 21.8C28.8 23.2 30.8 23.2 31.8 21.8" stroke="#C83E2B" strokeWidth="1.2" strokeLinecap="round" />
+
+      {/* Tunic body & dynamic heroic stance */}
+      <path
+        d="M24 26.5H34L36 43H22L24 26.5Z"
+        fill={color}
+        fillOpacity="0.22"
+        stroke="#1C1B19"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      {/* Arm holding sword up + left arm on hip */}
+      <path d="M34 30L47.5 32.5" stroke="#1C1B19" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M24 30L18 35L22.5 38" stroke="#1C1B19" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      {/* Boots / legs */}
+      <path d="M26 43L23 55M32 43L35.5 55" stroke="#1C1B19" strokeWidth="1.6" strokeLinecap="round" />
+      {/* Ground underline */}
+      <line x1="15" y1="56.5" x2="46" y2="56.5" stroke="#D48A27" strokeWidth="1.2" strokeDasharray="3 3" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+/** Minimalist horizontal sword divider for ENFJ edition */
+export function SwordDivider({
+  className = '',
+  color = '#D48A27',
+}: DoodleProps) {
+  return (
+    <svg viewBox="0 0 180 14" fill="none" aria-hidden="true" className={className}>
+      <line x1="2" y1="7" x2="72" y2="7" stroke={color} strokeWidth="1" opacity="0.55" />
+      {/* Tiny horizontal sword emblem in center */}
+      <line x1="78" y1="7" x2="104" y2="7" stroke="#1C1B19" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M100 4.5L105.5 7L100 9.5" stroke="#1C1B19" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+      <line x1="83" y1="3.5" x2="83" y2="10.5" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
+      <circle cx="77" cy="7" r="1.4" fill="#C83E2B" />
+      <line x1="110" y1="7" x2="178" y2="7" stroke={color} strokeWidth="1" opacity="0.55" />
+    </svg>
+  );
+}

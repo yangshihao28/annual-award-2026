@@ -5,11 +5,14 @@ import { Barcode } from '../components/ui/Barcode';
 import { DarkroomImage } from '../components/ui/DarkroomImage';
 import {
   ButterflyDoodle,
+  EnfjSwordKnightDoodle,
   FlightTrail,
   JiaxinLuckyTag,
   MaskingTape,
   RotatingSeal,
   SparkleCluster,
+  SunburstDoodle,
+  SwordDivider,
   WavyUnderline,
 } from '../components/ui/ZineDoodles';
 import { playPop } from '../utils/sfx';
@@ -20,7 +23,7 @@ interface CoverScreenProps {
 }
 
 const JIAXIN_POPS = ['加薪 +¥8888!', '神仙 OFFER +1 ✦', '吸一口加薪欧气!', '面试稳过 ★'];
-const YAQI_POPS = ['来喝一杯吗 🍻', '千杯不醉 BUFF ★', '600mm 合焦成功!', '狗粮甜度 999% ✦'];
+const YAQI_POPS = ['宝剑哥出击 ⚔️', '小太阳能量 +100% ☀', '来喝一杯吗 🍻', '600mm 合焦成功!'];
 
 export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
   const isJiaxin = profile.slug === 'friend1';
@@ -39,6 +42,175 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
     });
   };
 
+  /* ============================================================================
+   * EDITION 2 · 李雅琪 (ENFJ 宝剑哥 & 小太阳 · POPEYE 阳光活力户外摄影特刊封面)
+   * ============================================================================ */
+  if (!isJiaxin) {
+    return (
+      <div className="bg-sunlit-honey relative flex h-full w-full flex-col justify-between overflow-hidden px-5 pt-4 pb-5 text-[#1C1B19]">
+        {/* Top Bar: Issue Meta + Interactive 宝剑哥 Charge Button */}
+        <div className="relative z-10 shrink-0">
+          <div className="relative flex items-center justify-between pb-2">
+            <div className="flex items-center gap-1.5">
+              <span className="inline-block h-2 w-2 rounded-full bg-[#2F6B4F]" />
+              <span className="editorial-mono text-[9px] font-medium text-[#1C1B19]">
+                {profile.recipientName}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={handleLuckyTap}
+              title="点击召唤宝剑哥与小太阳能量"
+              className="flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#2F6B4F] bg-[#2F6B4F] px-2 py-0.5 text-[#FCFBF8] shadow-[2px_2px_0px_#D48A27] transition-transform active:scale-95"
+            >
+              <span className="text-[10px]">☀</span>
+              <span className="editorial-mono text-[8.5px] font-medium">
+                宝剑哥充能 · 点我
+              </span>
+            </button>
+
+            <AnimatePresence>
+              {luckyBurst && (
+                <motion.span
+                  key={luckyBurst.id}
+                  initial={{ opacity: 0, y: 6, scale: 0.85, rotate: 4 }}
+                  animate={{ opacity: [0, 1, 1, 0], y: -22, scale: 1 }}
+                  transition={{ duration: 1.35, times: [0, 0.15, 0.75, 1] }}
+                  onAnimationComplete={() =>
+                    setLuckyBurst((prev) =>
+                      prev?.id === luckyBurst.id ? null : prev
+                    )
+                  }
+                  className="editorial-mono pointer-events-none absolute top-0 right-1 z-30 rounded-[2px] border border-[#D48A27] bg-[#D48A27] px-2 py-0.5 text-[9px] font-medium text-[#FCFBF8] shadow-md"
+                >
+                  {luckyBurst.text}
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Bold Centered POPEYE-style Double-Ruled Magazine Banner (3-slot flex, zero overlap) */}
+          <div className="relative flex items-center justify-between gap-1.5 border-y-2 border-[#1C1B19] bg-[#FCFBF8]/75 px-2 py-2.5 text-center">
+            {/* Left: Spinning Little Sun */}
+            <SunburstDoodle
+              spin
+              color="#D48A27"
+              className="h-10 w-10 shrink-0 opacity-95"
+            />
+
+            {/* Center: Crisp Magazine Masthead */}
+            <div className="min-w-0 flex-1">
+              <span className="editorial-mono block text-[7.5px] font-medium tracking-[0.18em] text-[#2F6B4F]">
+                {profile.issueNumber} · SUNSHINE EDITION
+              </span>
+              <h1 className="font-display mt-0.5 whitespace-nowrap text-[clamp(1.35rem,5.7vw,1.72rem)] leading-none font-bold tracking-[0.04em] text-[#1C1B19]">
+                THE <em className="font-semibold text-[#D48A27] italic">2026</em> ANNUAL
+              </h1>
+              <SwordDivider color="#D48A27" className="mx-auto mt-1 h-2.5 w-32" />
+              <p className="editorial-mono mt-0.5 truncate text-[7.5px] text-[#706B62]">
+                {profile.cover.subtitle}
+              </p>
+            </div>
+
+            {/* Right: ENFJ 宝剑哥 Hero Knight */}
+            <motion.div
+              animate={{ y: [0, -3, 0] }}
+              transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+              className="h-12 w-12 shrink-0"
+            >
+              <EnfjSwordKnightDoodle color="#2F6B4F" className="h-full w-full" />
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Center Upright Color-Spine Magazine Plate (0deg — Distinct from friend1's tilted collage!) */}
+        <div className="relative z-10 my-2.5 flex min-h-0 flex-1 items-center justify-center">
+          <div className="relative flex aspect-[3/4] h-full max-h-[45dvh] max-w-[80%] overflow-visible rounded-[2px] border-[1.5px] border-[#1C1B19] bg-[#FCFBF8] p-2 shadow-[6px_6px_0px_rgba(47,107,79,0.22)]">
+            {/* Bold Outdoor Magazine Color-Block Left Spine Bar */}
+            <div
+              aria-hidden="true"
+              className="mr-2 flex w-2.5 shrink-0 flex-col overflow-hidden rounded-[1px]"
+            >
+              <span className="flex-1 bg-[#D48A27]" />
+              <span className="h-1 bg-[#FCFBF8]" />
+              <span className="flex-1 bg-[#2F6B4F]" />
+            </div>
+
+            <div className="relative h-full min-w-0 flex-1 overflow-hidden border border-[rgba(28,27,25,0.12)]">
+              <motion.div
+                animate={{ scale: [1, 1.04, 1] }}
+                transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+                className="h-full w-full"
+              >
+                <DarkroomImage
+                  src={profile.cover.image}
+                  alt="李雅琪 2026 年度特刊封面主图"
+                  aspectLabel="3:4"
+                  filenameHint="cover.webp"
+                  className="h-full w-full"
+                />
+              </motion.div>
+            </div>
+
+            {/* Top-left crisp forest-green outdoor tag */}
+            <div className="editorial-mono pointer-events-none absolute -top-2.5 left-4 rounded-[2px] border border-[#2F6B4F] bg-[#2F6B4F] px-2 py-0.5 text-[7.5px] font-medium text-[#FCFBF8]">
+              ⚔ ENFJ 宝剑哥 · 小太阳
+            </div>
+
+            {/* Bottom-right rotating forest-green & amber seal */}
+            <RotatingSeal
+              idSuffix="cover-yaqi-sun"
+              ringText="☀ ENFJ 宝剑哥 · 小太阳 · 来喝一杯吗 · "
+              centerTop="☀ 干杯"
+              centerBottom="ENFJ"
+              color="#2F6B4F"
+              size={84}
+              className="absolute -right-6 -bottom-6 z-20 rounded-full bg-[#FCFBF8]/95 shadow-[0_6px_16px_rgba(28,27,25,0.12)]"
+            />
+          </div>
+        </div>
+
+        {/* Bottom Barcode & Solid Sunlit-Amber Offset Unseal CTA */}
+        <div className="relative z-10 shrink-0 border-t-2 border-[#1C1B19]/18 pt-3">
+          <div className="flex items-end justify-between gap-3">
+            <div className="flex flex-col gap-1">
+              <Barcode color="#1C1B19" width={78} height={20} />
+              <span className="editorial-mono text-[8.5px] text-[#706B62]">
+                2025.09 — 2026.12 · NIKON Z
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={onUnseal}
+              className="group relative flex min-h-[44px] cursor-pointer items-center justify-center rounded-[2px] border border-[#1C1B19] bg-[#1C1B19] px-4 py-2 text-[#FCFBF8] shadow-[3px_3px_0px_#D48A27] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5"
+            >
+              <span className="editorial-title text-[12.5px] font-bold tracking-[0.08em]">
+                翻开阳光特刊
+              </span>
+              <span className="editorial-mono ml-1.5 text-[9.5px] font-medium text-[#F5C569]">
+                · UNSEAL ☀
+              </span>
+            </button>
+          </div>
+
+          <div className="mt-2 flex items-center justify-between">
+            <span className="editorial-mono text-[7.8px] text-[#706B62]">
+              {profile.senderCredit}
+            </span>
+            <span className="editorial-mono text-[7.8px] font-medium text-[#2F6B4F]">
+              01 / 08
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  /* ============================================================================
+   * EDITION 1 · 刘嘉欣 (INFP 小蝴蝶 · Kinfolk 诗意拼贴画册封面)
+   * ============================================================================ */
   return (
     <div className="bg-paper-oatmeal relative flex h-full w-full flex-col justify-between overflow-hidden px-5 pt-5 pb-5 text-[#1C1B19]">
       {/* Giant ghost editorial watermark behind the cover */}
@@ -49,7 +221,7 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
         26
       </span>
 
-      {/* Top Editorial Masthead */}
+      {/* Top Asymmetric Editorial Masthead */}
       <div className="relative z-10 shrink-0">
         <div className="relative flex items-center justify-between border-b border-[rgba(28,27,25,0.16)] pb-2">
           <span className="editorial-mono text-[9px] text-[#1C1B19]/85">
@@ -59,12 +231,12 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
           <button
             type="button"
             onClick={handleLuckyTap}
-            title="点击触发专属彩蛋"
+            title="点一下吸一口加薪欧气"
             className="cursor-pointer transition-transform active:scale-95"
           >
             <JiaxinLuckyTag
-              label={isJiaxin ? '逢面必加薪 · 点我吸欧气' : '来喝一杯吗 · 点我干杯'}
-              variant={isJiaxin ? 'vermilion' : 'gold'}
+              label="逢面必加薪 · 点我吸欧气"
+              variant="vermilion"
               className="-rotate-1"
             />
           </button>
@@ -100,7 +272,7 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
                   2026
                 </em>
                 <WavyUnderline
-                  color={isJiaxin ? '#C83E2B' : accentGold}
+                  color="#C83E2B"
                   className="absolute -bottom-1.5 left-0 h-2.5 w-full"
                 />
               </span>
@@ -109,19 +281,13 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
               <span className="font-display text-[clamp(1.75rem,7.2vw,2.3rem)] leading-[0.95] font-medium tracking-[0.14em] text-[#1C1B19]">
                 ANNUAL
               </span>
-              <span
-                className="editorial-mono rounded-[2px] border px-1.5 py-0.5 text-[8px] font-medium"
-                style={{
-                  borderColor: isJiaxin ? '#C83E2B' : accentGold,
-                  color: isJiaxin ? '#C83E2B' : accentGold,
-                }}
-              >
+              <span className="editorial-mono rounded-[2px] border border-[#C83E2B] px-1.5 py-0.5 text-[8px] font-medium text-[#C83E2B]">
                 {profile.issueNumber}
               </span>
             </div>
           </div>
 
-          {/* Fluttering Butterfly (friend1) or Sunlit Nikon Emblem (friend2) */}
+          {/* Fluttering INFP Butterfly + dotted flight trail */}
           <div className="relative -mt-1 flex flex-col items-end">
             <motion.div
               animate={{ y: [0, -4, 0], rotate: [-5, 3, -5] }}
@@ -141,7 +307,7 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
         </p>
       </div>
 
-      {/* Center Sunlit Portrait Framed in 8px Bright-White Cardstock Mat (#FCFBF8) */}
+      {/* Center Tilted Taped Portrait Framed in 8px Bright-White Mat (#FCFBF8) */}
       <div className="relative z-10 my-2 flex min-h-0 flex-1 items-center justify-center">
         <SparkleCluster
           color={accentGold}
@@ -173,7 +339,6 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
               />
             </motion.div>
 
-            {/* Soft sunlit paper sheen */}
             <motion.div
               aria-hidden="true"
               animate={{ x: ['-140%', '160%'] }}
@@ -191,22 +356,16 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
             />
           </div>
 
-          {/* Tilted margin ticket strip */}
           <div className="editorial-mono pointer-events-none absolute -bottom-3 left-2 rounded-[1px] border border-[#1C1B19]/15 bg-[#1C1B19] px-1.5 py-0.5 text-[7.5px] font-medium text-[#F6F2EA] rotate-[1.4deg]">
-            {isJiaxin ? 'OFFER 速来 · 实习求职好运刊 ★' : 'NIKON & ENFJ · 山东酒神特刊 ★'}
+            OFFER 速来 · 实习求职好运刊 ★
           </div>
 
-          {/* Slowly rotating risograph postage seal */}
           <RotatingSeal
-            idSuffix={`cover-${profile.slug}`}
-            ringText={
-              isJiaxin
-                ? '✦ 逢面必加薪 · LIU JIAXIN · 2026 ANNUAL · '
-                : '✦ 来喝一杯吗 · LI YAQI · NIKON ENFJ 2026 · '
-            }
-            centerTop={isJiaxin ? '加薪++' : '千杯'}
+            idSuffix="cover-friend1"
+            ringText="✦ 逢面必加薪 · LIU JIAXIN · 2026 ANNUAL · "
+            centerTop="加薪++"
             centerBottom="2026"
-            color={isJiaxin ? '#C83E2B' : accentGold}
+            color="#C83E2B"
             size={84}
             className="absolute -right-7 -bottom-6 z-20 rounded-full bg-[#FCFBF8]/92 shadow-[0_4px_14px_rgba(28,27,25,0.1)]"
           />
@@ -219,25 +378,20 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
           <div className="flex flex-col gap-1">
             <Barcode color="#1C1B19" width={78} height={20} />
             <span className="editorial-mono text-[8.5px] text-[#706B62]">
-              {isJiaxin ? '2024.10 — 2026.12' : '2025.09 — 2026.12'}
+              2024.10 — 2026.12
             </span>
           </div>
 
           <button
             type="button"
             onClick={onUnseal}
-            style={{
-              boxShadow: `3px 3px 0px ${isJiaxin ? '#C83E2B' : accentGold}`,
-            }}
+            style={{ boxShadow: '3px 3px 0px #C83E2B' }}
             className="group relative flex min-h-[44px] cursor-pointer items-center justify-center rounded-none border border-[#1C1B19] bg-[#1C1B19] px-4 py-2 text-[#F6F2EA] transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5"
           >
             <span className="editorial-title text-[12.5px] font-bold tracking-[0.08em]">
               揭开年度特刊
             </span>
-            <span
-              className="editorial-mono ml-1.5 text-[9px] font-medium"
-              style={{ color: isJiaxin ? '#F6D399' : '#F3C77A' }}
-            >
+            <span className="editorial-mono ml-1.5 text-[9px] font-medium text-[#F6D399]">
               · UNSEAL ✦
             </span>
           </button>

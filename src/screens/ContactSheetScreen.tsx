@@ -54,6 +54,7 @@ function GreasePencilSelectMark({ compact }: { compact: boolean }) {
 }
 
 export function ContactSheetScreen({ profile }: ContactSheetScreenProps) {
+  const isEnfj = profile.slug === 'friend2';
   const accentGold = profile.theme?.accentGold ?? '#B5945B';
   const { photos, rolls, isDemoMode } = useMemo(
     () => loadWallPhotos(profile.slug, profile.photoWall),
@@ -111,26 +112,49 @@ export function ContactSheetScreen({ profile }: ContactSheetScreenProps) {
   };
 
   return (
-    <div className="bg-paper-oatmeal relative flex h-full w-full flex-col overflow-hidden text-[#1C1B19]">
+    <div
+      className={`relative flex h-full w-full flex-col overflow-hidden text-[#1C1B19] ${
+        isEnfj ? 'bg-sunlit-honey' : 'bg-paper-oatmeal'
+      }`}
+    >
       {/* Sticky Top Gallery Archive Toolbar */}
-      <div className="shrink-0 border-b border-[rgba(28,27,25,0.14)] bg-[#EAE4D9]/95 px-4 pt-2.5 pb-2.5">
+      <div
+        className={`shrink-0 border-b border-[rgba(28,27,25,0.14)] px-4 pt-2.5 pb-2.5 ${
+          isEnfj ? 'bg-[#F2E8D5]/95' : 'bg-[#EAE4D9]/95'
+        }`}
+      >
+        {isEnfj && (
+          <div
+            aria-hidden="true"
+            className="mb-2 flex h-1 w-full overflow-hidden rounded-[1px]"
+          >
+            <span className="flex-1 bg-[#2F6B4F]" />
+            <span className="flex-1 bg-[#D48A27]" />
+          </div>
+        )}
         <div className="flex items-center justify-between gap-2">
           <div className="flex min-w-0 items-center gap-1.5">
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 18 18"
-              fill="none"
-              aria-hidden="true"
-              className="shrink-0"
-              style={{ color: accentGold }}
-            >
-              <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.4" />
-              <line x1="12.2" y1="12.2" x2="16" y2="16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              <circle cx="8" cy="8" r="1.3" fill="#C83E2B" />
-            </svg>
+            {isEnfj ? (
+              <span className="text-[11px] text-[#D48A27]">☀</span>
+            ) : (
+              <svg
+                width="13"
+                height="13"
+                viewBox="0 0 18 18"
+                fill="none"
+                aria-hidden="true"
+                className="shrink-0"
+                style={{ color: accentGold }}
+              >
+                <circle cx="8" cy="8" r="5.5" stroke="currentColor" strokeWidth="1.4" />
+                <line x1="12.2" y1="12.2" x2="16" y2="16" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                <circle cx="8" cy="8" r="1.3" fill="#C83E2B" />
+              </svg>
+            )}
             <span className="editorial-mono truncate text-[9px] text-[#706B62]">
-              GALLERY ARCHIVE · 2026 CONTACT SHEET
+              {isEnfj
+                ? 'OUTDOOR PHOTO INDEX · 宝剑哥画册'
+                : 'GALLERY ARCHIVE · 2026 CONTACT SHEET'}
             </span>
           </div>
 
@@ -169,9 +193,13 @@ export function ContactSheetScreen({ profile }: ContactSheetScreenProps) {
                     setActiveRoll(roll);
                     setLightboxIndex(null);
                   }}
-                  className={`shrink-0 cursor-pointer rounded-[2px] border px-2.5 py-1 text-[11px] leading-tight transition-colors ${
+                  className={`shrink-0 cursor-pointer border px-2.5 py-1 text-[11px] leading-tight transition-colors ${
+                    isEnfj ? 'rounded-full' : 'rounded-[2px]'
+                  } ${
                     active
-                      ? 'border-[#1C1B19] bg-[#1C1B19] font-medium text-[#F6F2EA] shadow-[2px_2px_0px_#C83E2B]'
+                      ? isEnfj
+                        ? 'border-[#2F6B4F] bg-[#2F6B4F] font-medium text-[#FCFBF8] shadow-[2px_2px_0px_#D48A27]'
+                        : 'border-[#1C1B19] bg-[#1C1B19] font-medium text-[#F6F2EA] shadow-[2px_2px_0px_#C83E2B]'
                       : 'border-[rgba(28,27,25,0.22)] bg-transparent text-[#706B62] hover:border-[#1C1B19]/50 hover:text-[#1C1B19]'
                   }`}
                 >
@@ -205,19 +233,21 @@ export function ContactSheetScreen({ profile }: ContactSheetScreenProps) {
         </div>
       </div>
 
-      {/* Scrollable Sunlit Gallery Archive Masonry + Light Binder Perforation Rail */}
+      {/* Scrollable Sunlit Gallery Archive Masonry (Left binder rail for friend1, full-bleed open canvas for friend2) */}
       <div className="relative flex min-h-0 flex-1 overflow-hidden">
-        <aside
-          aria-hidden="true"
-          className="flex w-4 shrink-0 flex-col items-center justify-around border-r border-[rgba(28,27,25,0.12)] bg-[#E2DBD0] py-2"
-        >
-          {RAIL_HOLES.map((slot) => (
-            <span
-              key={slot}
-              className="block h-2.5 w-1.5 rounded-[1px] border border-[rgba(28,27,25,0.16)] bg-[#F6F2EA]"
-            />
-          ))}
-        </aside>
+        {!isEnfj && (
+          <aside
+            aria-hidden="true"
+            className="flex w-4 shrink-0 flex-col items-center justify-around border-r border-[rgba(28,27,25,0.12)] bg-[#E2DBD0] py-2"
+          >
+            {RAIL_HOLES.map((slot) => (
+              <span
+                key={slot}
+                className="block h-2.5 w-1.5 rounded-[1px] border border-[rgba(28,27,25,0.16)] bg-[#F6F2EA]"
+              />
+            ))}
+          </aside>
+        )}
 
         <div className="no-scrollbar min-w-0 flex-1 overflow-y-auto overscroll-contain px-3 pt-3 pb-10">
           {filteredPhotos.length === 0 ? (
@@ -291,10 +321,14 @@ export function ContactSheetScreen({ profile }: ContactSheetScreenProps) {
           )}
         </div>
 
-        {/* Bottom 36px Oatmeal Fade Hint */}
+        {/* Bottom 36px Paper Fade Hint */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-9 bg-gradient-to-t from-[#EAE4D9] via-[#EAE4D9]/85 to-transparent"
+          className={`pointer-events-none absolute inset-x-0 bottom-0 h-9 bg-gradient-to-t to-transparent ${
+            isEnfj
+              ? 'from-[#F2E8D5] via-[#F2E8D5]/85'
+              : 'from-[#EAE4D9] via-[#EAE4D9]/85'
+          }`}
         />
       </div>
 

@@ -27,7 +27,7 @@ export function PaddockColumnScreen({ profile }: PaddockColumnScreenProps) {
   };
 
   return (
-    <div className="bg-paper-ivory relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 text-[#1C1B19]">
+    <div className="bg-sunlit-cream relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 text-[#1C1B19]">
       {/* Faint background issue watermark */}
       <span
         aria-hidden="true"

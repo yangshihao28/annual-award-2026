@@ -42,9 +42,14 @@ export function ChronicleScreen({ profile }: ChronicleScreenProps) {
     : null;
 
   const isFiveNodes = nodes.length >= 5;
+  const isEnfj = profile.slug === 'friend2';
 
   return (
-    <div className="bg-paper-ivory relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 text-[#1C1B19]">
+    <div
+      className={`relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 text-[#1C1B19] ${
+        isEnfj ? 'bg-sunlit-cream' : 'bg-paper-ivory'
+      }`}
+    >
       {/* Faint background route number */}
       <span
         aria-hidden="true"
@@ -53,31 +58,50 @@ export function ChronicleScreen({ profile }: ChronicleScreenProps) {
         0{selectedIdx + 1}
       </span>
 
-      {/* Upper Taped & Slightly Cocked Sunlit Archival Print Mount (4:3) */}
+      {/* Upper Frame: Tilted Taped Print Mount (friend1) vs Upright Outdoor Slide Frame (friend2) */}
       <div className="relative z-10 shrink-0 pt-1">
-        <div className="relative -rotate-[0.9deg] rounded-[2px] border border-[rgba(28,27,25,0.16)] bg-[#FCFBF8] px-2 pt-2 pb-2 text-[#1C1B19] shadow-[0_10px_28px_rgba(28,27,25,0.09)]">
-          <MaskingTape
-            tone="paper"
-            className="absolute -top-2.5 -left-3 z-20 h-5 w-16 -rotate-[16deg]"
-          />
-          <MaskingTape
-            tone={profile.slug === 'friend2' ? 'gold' : 'vermilion'}
-            className="absolute -right-3 -bottom-2 z-10 h-4 w-14 -rotate-[14deg]"
-          />
+        <div
+          className={`relative rounded-[2px] bg-[#FCFBF8] px-2 pt-2 pb-2 text-[#1C1B19] ${
+            isEnfj
+              ? 'border-[1.5px] border-[#2F6B4F]/55 shadow-[4px_4px_0px_rgba(212,138,39,0.28)]'
+              : '-rotate-[0.9deg] border border-[rgba(28,27,25,0.16)] shadow-[0_10px_28px_rgba(28,27,25,0.09)]'
+          }`}
+        >
+          {!isEnfj && (
+            <>
+              <MaskingTape
+                tone="paper"
+                className="absolute -top-2.5 -left-3 z-20 h-5 w-16 -rotate-[16deg]"
+              />
+              <MaskingTape
+                tone="vermilion"
+                className="absolute -right-3 -bottom-2 z-10 h-4 w-14 -rotate-[14deg]"
+              />
+            </>
+          )}
 
-          {/* Top subtle film perforation & EXIF edge strip */}
+          {/* Top subtle film perforation (friend1) or outdoor field-log header (friend2) */}
           <div
             aria-hidden="true"
             className="mb-1.5 flex items-center justify-between px-0.5"
           >
-            <div className="flex items-center gap-1.5">
-              {SPROCKET_SLOTS.map((slot) => (
-                <span
-                  key={slot}
-                  className="block h-[4.5px] w-[7px] rounded-[1px] border border-[rgba(28,27,25,0.18)] bg-[#EAE4D9]"
-                />
-              ))}
-            </div>
+            {isEnfj ? (
+              <div className="flex items-center gap-1.5">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#2F6B4F]" />
+                <span className="editorial-mono text-[8px] font-medium text-[#2F6B4F]">
+                  ☀ FIELD LOG · 0{selectedIdx + 1}/0{nodes.length}
+                </span>
+              </div>
+            ) : (
+              <div className="flex items-center gap-1.5">
+                {SPROCKET_SLOTS.map((slot) => (
+                  <span
+                    key={slot}
+                    className="block h-[4.5px] w-[7px] rounded-[1px] border border-[rgba(28,27,25,0.18)] bg-[#EAE4D9]"
+                  />
+                ))}
+              </div>
+            )}
             <span
               className="editorial-mono text-[8px] font-medium"
               style={{ color: accentGold }}
