@@ -16,6 +16,8 @@ export interface PhotoCardItem {
   caption: string;
   exif: string;
   location: string;
+  focusTarget?: number; // 0-100 ideal focus ring position for NikonViewfinderScreen
+  focalLength?: string; // e.g. "600MM"
 }
 
 export interface GptMessage {
@@ -23,6 +25,22 @@ export interface GptMessage {
   sender: 'friend' | 'editor';
   time: string;
   text: string;
+}
+
+export interface PaddockColumnConfig {
+  passTitle: string;
+  passSubtitle: string;
+  passVenue: string;
+  passDate: string;
+  passCopy: string;
+  verifyLabel: string;
+  stampTitle: string;
+  stampSub: string;
+  racerSignLabel: string;
+  gatheringTag: string;
+  gatheringTitle: string;
+  gatheringCopy: string;
+  gatheringFootnote: string;
 }
 
 export interface WallPhotoOverride {
@@ -39,12 +57,21 @@ export interface PhotoWallConfig {
   overrides?: Record<string, WallPhotoOverride>;
 }
 
+export interface FriendTheme {
+  accentGold: string;
+  accentRed?: string;
+}
+
 export interface FriendProfile {
   slug: string;
   issueNumber: string;
   recipientName: string;
   senderCredit: string;
   bgmSrc: string;
+  bgmTitle?: string;
+  theme?: FriendTheme;
+  featureMode?: 'photo-stack' | 'nikon-viewfinder';
+  columnMode?: 'gpt-chat' | 'paddock-vip';
   cover: {
     image: string;
     subtitle: string;
@@ -75,17 +102,22 @@ export interface FriendProfile {
     photos: PhotoCardItem[];
   };
   photoWall?: PhotoWallConfig;
-  gptColumn: {
+  gptColumn?: {
     columnTitle: string;
     avatarImage?: string;
     messages: GptMessage[];
     stampTitle: string;
     stampSub: string;
   };
+  paddockColumn?: PaddockColumnConfig;
   drinkAudit: {
+    mode: 'lightweight' | 'bottomless';
+    kicker?: string;
+    subKicker?: string;
     headline: string;
     maxCapacityPercent: number;
     stampText: string;
+    stampSub?: string;
     warmFootnote: string;
     koStickerImage?: string;
   };

@@ -7,13 +7,14 @@ export interface ScreenMeta {
   index: number;
   code: string;
   label: string;
-  theme: 'dark' | 'light';
+  paper: 'ivory' | 'oatmeal';
 }
 
 interface MagazineShellProps {
   screens: ScreenMeta[];
   currentIndex: number;
   onNavigate: (index: number) => void;
+  accentColor: string;
   audioAvailable: boolean;
   isPlaying: boolean;
   onToggleAudio: () => void;
@@ -25,6 +26,7 @@ export function MagazineShell({
   screens,
   currentIndex,
   onNavigate,
+  accentColor,
   audioAvailable,
   isPlaying,
   onToggleAudio,
@@ -33,21 +35,14 @@ export function MagazineShell({
 }: MagazineShellProps) {
   const isCover = currentIndex === 0;
   const currentScreen = screens[currentIndex] ?? screens[0];
-  const isDark = currentScreen.theme === 'dark';
+  const isOatmeal = currentScreen.paper === 'oatmeal';
   const totalScreens = screens.length;
   const pageDisplay = `${String(currentIndex + 1).padStart(2, '0')} / ${String(
     totalScreens
   ).padStart(2, '0')}`;
   const progressRatio = (currentIndex + 1) / totalScreens;
 
-  const bgClass = isDark ? 'bg-[#0E0E0D] text-[#EDE9E0]' : 'bg-[#F3EFE6] text-[#161614]';
-  const borderClass = isDark
-    ? 'border-[rgba(237,233,224,0.14)]'
-    : 'border-[rgba(22,22,20,0.14)]';
-  const mutedClass = isDark ? 'text-[#8E897F]' : 'text-[#6E6A62]';
-  const activeDotBg = isDark ? 'bg-[#EDE9E0]' : 'bg-[#161614]';
-  const idleDotBg = isDark ? 'bg-[#EDE9E0]/25' : 'bg-[#161614]/25';
-  const progressFill = isDark ? 'bg-[#EDE9E0]' : 'bg-[#161614]';
+  const surfaceClass = isOatmeal ? 'bg-[#EAE4D9]' : 'bg-[#F6F2EA]';
 
   const handlePrev = () => {
     if (currentIndex > 0) {
@@ -66,12 +61,12 @@ export function MagazineShell({
   return (
     <div className="magazine-desk">
       <div
-        className={`magazine-viewport flex flex-col transition-colors duration-400 ${bgClass}`}
+        className={`magazine-viewport flex flex-col text-[#1C1B19] transition-colors duration-400 ${surfaceClass}`}
       >
         <FilmGrainOverlay />
-        <CropMarks theme={currentScreen.theme} />
+        <CropMarks />
 
-        {/* Screen 00 Slipcase Curtain Overlay */}
+        {/* Screen 00 Slipcase Cover Curtain */}
         <AnimatePresence initial={false}>
           {isCover && (
             <motion.div
@@ -80,23 +75,23 @@ export function MagazineShell({
               animate={{ y: '0%' }}
               exit={{ y: '-100%' }}
               transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0 z-20 h-full w-full overflow-hidden bg-[#0E0E0D] text-[#EDE9E0]"
+              className="absolute inset-0 z-20 h-full w-full overflow-hidden bg-[#EAE4D9] text-[#1C1B19]"
             >
               {coverNode}
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Inner Editorial Chrome (Screens 01 - 07) */}
+        {/* Sunlit Editorial Header Bar (Screens 01 - 07) */}
         <header
-          className={`relative z-10 flex h-11 shrink-0 items-center justify-between border-b px-5 transition-colors duration-400 ${borderClass}`}
+          className={`relative z-10 flex h-11 shrink-0 items-center justify-between border-b border-[rgba(28,27,25,0.14)] px-5 transition-colors duration-400 ${surfaceClass}`}
         >
           <div className="flex items-center gap-2">
-            <span className="editorial-mono text-[10px] font-medium tracking-[0.14em]">
+            <span className="editorial-mono text-[10px] font-medium tracking-[0.14em] text-[#1C1B19]">
               {pageDisplay}
             </span>
-            <span className={`editorial-mono text-[10px] ${mutedClass}`}>·</span>
-            <span className={`editorial-mono text-[10px] ${mutedClass}`}>
+            <span className="editorial-mono text-[10px] text-[#706B62]">·</span>
+            <span className="editorial-mono text-[10px] text-[#706B62]">
               {currentScreen.label}
             </span>
           </div>
@@ -106,17 +101,15 @@ export function MagazineShell({
               type="button"
               onClick={onToggleAudio}
               aria-label={isPlaying ? '暂停背景音乐' : '播放背景音乐'}
-              className="flex min-h-[44px] min-w-[44px] items-center justify-end gap-[3px] pr-0.5 transition-opacity hover:opacity-75"
+              className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-end gap-[3px] pr-0.5 text-[#1C1B19] transition-opacity hover:opacity-70"
             >
-              <span className={`editorial-mono mr-1.5 text-[9px] ${mutedClass}`}>
+              <span className="editorial-mono mr-1.5 text-[9px] text-[#706B62]">
                 {isPlaying ? 'BGM' : 'MUTE'}
               </span>
               {[0, 1, 2].map((barIdx) => (
                 <motion.span
                   key={barIdx}
-                  className={`block w-[1px] origin-bottom ${
-                    isDark ? 'bg-[#EDE9E0]' : 'bg-[#161614]'
-                  }`}
+                  className="block w-[1.5px] origin-bottom bg-[#1C1B19]"
                   animate={
                     isPlaying
                       ? {
@@ -143,15 +136,16 @@ export function MagazineShell({
               ))}
             </button>
           ) : (
-            <span className={`editorial-mono text-[9px] ${mutedClass}`}>
+            <span className="editorial-mono text-[9px] text-[#706B62]">
               2026 ANNUAL
             </span>
           )}
 
-          {/* Hairline reading progress bar */}
+          {/* Theme-accent hairline progress bar */}
           <motion.div
             aria-hidden="true"
-            className={`absolute right-0 -bottom-[1px] left-0 h-[1.5px] origin-left ${progressFill}`}
+            className="absolute right-0 -bottom-[1px] left-0 h-[2px] origin-left"
+            style={{ backgroundColor: accentColor }}
             initial={false}
             animate={{ scaleX: progressRatio }}
             transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
@@ -180,12 +174,12 @@ export function MagazineShell({
         {!isCover && (
           <nav
             aria-label="特刊翻页导航"
-            className={`relative z-10 flex h-14 shrink-0 items-center justify-between border-t px-4 transition-colors duration-400 ${borderClass}`}
+            className={`relative z-10 flex h-14 shrink-0 items-center justify-between border-t border-[rgba(28,27,25,0.14)] px-4 transition-colors duration-400 ${surfaceClass}`}
           >
             <button
               type="button"
               onClick={handlePrev}
-              className="editorial-mono flex min-h-[44px] min-w-[64px] items-center justify-start text-[10px] transition-opacity active:opacity-50"
+              className="editorial-mono flex min-h-[44px] min-w-[64px] cursor-pointer items-center justify-start text-[10px] text-[#1C1B19] transition-opacity active:opacity-50"
             >
               ← PREV
             </button>
@@ -201,12 +195,16 @@ export function MagazineShell({
                     aria-selected={isActive}
                     aria-label={`前往第 ${s.index + 1} 页：${s.label}`}
                     onClick={() => onNavigate(s.index)}
-                    className="flex h-[32px] items-center justify-center px-0.5"
+                    className="flex h-[32px] cursor-pointer items-center justify-center px-0.5"
                   >
                     <span
-                      className={`block h-[3px] transition-all duration-300 ${
-                        isActive ? `w-4 ${activeDotBg}` : `w-[4px] ${idleDotBg}`
-                      }`}
+                      className="block h-[3px] transition-all duration-300"
+                      style={{
+                        width: isActive ? '16px' : '4px',
+                        backgroundColor: isActive
+                          ? accentColor
+                          : 'rgba(28, 27, 25, 0.22)',
+                      }}
                     />
                   </button>
                 );
@@ -216,7 +214,7 @@ export function MagazineShell({
             <button
               type="button"
               onClick={handleNext}
-              className="editorial-mono flex min-h-[44px] min-w-[64px] items-center justify-end text-[10px] transition-opacity active:opacity-50"
+              className="editorial-mono flex min-h-[44px] min-w-[64px] cursor-pointer items-center justify-end text-[10px] text-[#1C1B19] transition-opacity active:opacity-50"
             >
               {currentIndex === totalScreens - 1 ? 'COVER ↺' : 'NEXT →'}
             </button>

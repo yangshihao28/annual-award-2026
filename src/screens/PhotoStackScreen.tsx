@@ -14,6 +14,7 @@ import {
   RotatingSeal,
   SparkleCluster,
 } from '../components/ui/ZineDoodles';
+import { playPop, playShutter } from '../utils/sfx';
 
 interface PhotoStackScreenProps {
   profile: FriendProfile;
@@ -35,19 +36,19 @@ function PhotoCorners() {
     <>
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-1.5 left-1.5 z-10 h-2.5 w-2.5 border-t-2 border-l-2 border-[#161614]/70"
+        className="pointer-events-none absolute top-1.5 left-1.5 z-10 h-2.5 w-2.5 border-t-2 border-l-2 border-[#1C1B19]/60"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-1.5 right-1.5 z-10 h-2.5 w-2.5 border-t-2 border-r-2 border-[#161614]/70"
+        className="pointer-events-none absolute top-1.5 right-1.5 z-10 h-2.5 w-2.5 border-t-2 border-r-2 border-[#1C1B19]/60"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-1.5 left-1.5 z-10 h-2.5 w-2.5 border-b-2 border-l-2 border-[#161614]/70"
+        className="pointer-events-none absolute bottom-1.5 left-1.5 z-10 h-2.5 w-2.5 border-b-2 border-l-2 border-[#1C1B19]/60"
       />
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute right-1.5 bottom-1.5 z-10 h-2.5 w-2.5 border-r-2 border-b-2 border-[#161614]/70"
+        className="pointer-events-none absolute right-1.5 bottom-1.5 z-10 h-2.5 w-2.5 border-r-2 border-b-2 border-[#1C1B19]/60"
       />
     </>
   );
@@ -74,6 +75,7 @@ function TopDraggableCard({
     (direction: 1 | -1) => {
       if (isLeaving) return;
       setIsLeaving(true);
+      playShutter();
       animate(x, direction * 440, {
         duration: 0.28,
         ease: [0.32, 0.72, 0, 1],
@@ -107,12 +109,12 @@ function TopDraggableCard({
       dragElastic={0.85}
       onDragEnd={handleDragEnd}
       whileDrag={{ scale: 1.02 }}
-      initial={{ scale: 0.96, y: 6, opacity: 0.92 }}
+      initial={{ scale: 0.96, y: 6, opacity: 0.94 }}
       animate={{ scale: 1, y: 0, opacity: 1 }}
       transition={{ type: 'spring', stiffness: 360, damping: 28 }}
-      className="absolute w-[min(276px,74vw)] cursor-grab touch-none rounded-[2px] bg-[#F5F1E8] p-2.5 pb-3 text-[#161614] shadow-[0_22px_46px_rgba(0,0,0,0.62)] active:cursor-grabbing"
+      className="absolute w-[min(276px,74vw)] cursor-grab touch-none rounded-[2px] border border-[rgba(28,27,25,0.12)] bg-[#FCFBF8] p-2.5 pb-3 text-[#1C1B19] shadow-[0_14px_34px_rgba(28,27,25,0.13)] active:cursor-grabbing"
     >
-      <div className="relative aspect-[4/5] max-h-[36dvh] w-full overflow-hidden bg-[#141413]">
+      <div className="relative aspect-[4/5] max-h-[36dvh] w-full overflow-hidden bg-[#E3DDD0]">
         <PhotoCorners />
         <DarkroomImage
           src={photo.image}
@@ -123,26 +125,25 @@ function TopDraggableCard({
         />
       </div>
 
-      <div className="mt-2.5 border-t border-[rgba(22,22,20,0.12)] pt-2">
+      <div className="mt-2.5 border-t border-[rgba(28,27,25,0.12)] pt-2">
         <div className="flex items-center justify-between gap-1.5">
-          <span className="editorial-mono truncate text-[7.6px] font-medium tracking-[0.06em] text-[#6E6A62]">
+          <span className="editorial-mono truncate text-[7.6px] font-medium tracking-[0.06em] text-[#706B62]">
             {photo.frameCode} · {photo.exif}
           </span>
-          {/* Print registration calibration dots */}
           <span aria-hidden="true" className="flex shrink-0 items-center gap-1">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#CC3A28]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#C4A472]" />
-            <span className="h-1.5 w-1.5 rounded-full bg-[#161614]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#C83E2B]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#B5945B]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[#1C1B19]" />
           </span>
         </div>
-        <p className="mt-1 line-clamp-2 text-[11.5px] leading-[1.55] text-[#161614]">
+        <p className="mt-1 line-clamp-2 text-[11.5px] leading-[1.55] text-[#1C1B19]">
           {photo.caption}
         </p>
         <div className="mt-1 flex items-center justify-between">
-          <span className="editorial-mono text-[8px] text-[#6E6A62]/80">
+          <span className="editorial-mono text-[8px] text-[#706B62]">
             {photo.location}
           </span>
-          <span className="editorial-mono text-[8px] text-[#CC3A28]">
+          <span className="editorial-mono text-[8px] text-[#C83E2B]">
             ★ GOOD FRAME
           </span>
         </div>
@@ -154,6 +155,7 @@ function TopDraggableCard({
 export function PhotoStackScreen({ profile }: PhotoStackScreenProps) {
   const { photoFeature } = profile;
   const photos = photoFeature.photos;
+  const accentGold = profile.theme?.accentGold ?? '#B5945B';
 
   const [order, setOrder] = useState<number[]>(() => photos.map((_, i) => i));
   const [memeToast, setMemeToast] = useState<{ id: number; text: string } | null>(
@@ -167,6 +169,7 @@ export function PhotoStackScreen({ profile }: PhotoStackScreenProps) {
       const [first, ...rest] = prev;
       return [...rest, first];
     });
+    playPop();
     setMemeToast((prev) => {
       const nextId = (prev?.id ?? 0) + 1;
       return {
@@ -179,48 +182,52 @@ export function PhotoStackScreen({ profile }: PhotoStackScreenProps) {
   const topOrigIndex = order[0] ?? 0;
 
   return (
-    <div className="bg-darkroom-grid relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3 text-[#EDE9E0]">
-      {/* Rotating darkroom stamp peeking behind lower-right of stack (clear of header) */}
+    <div className="bg-paper-oatmeal relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3 text-[#1C1B19]">
+      {/* Rotating stamp peeking behind lower-right of stack */}
       <RotatingSeal
         idSuffix="stack-chupian"
         ringText="★ 100% 出片率 · 废片退散 · FRAME BY FRAME · "
         centerTop="出片"
         centerBottom="MAX"
-        color="#C4A472"
+        color={accentGold}
         size={78}
-        className="absolute right-1 bottom-16 z-0 opacity-65"
+        className="absolute right-1 bottom-16 z-0 opacity-75"
       />
 
       {/* Asymmetric Editorial Feature Header */}
       <div className="relative z-10 shrink-0">
-        <div className="flex items-end justify-between gap-2 border-b border-[rgba(237,233,224,0.16)] pb-2">
+        <div className="flex items-end justify-between gap-2 border-b border-[rgba(28,27,25,0.14)] pb-2">
           <div className="flex items-center gap-2">
-            <h2 className="editorial-title -rotate-2 text-[36px] leading-none font-bold text-[#EDE9E0]">
+            <h2 className="editorial-title -rotate-2 text-[36px] leading-none font-bold text-[#1C1B19]">
               {photoFeature.keywordCn}
             </h2>
-            <CameraFlashDoodle color="#C4A472" className="h-9 w-11" />
+            <CameraFlashDoodle color="#1C1B19" className="h-9 w-11 opacity-85" />
           </div>
 
           <div className="text-right">
-            <span className="editorial-mono block text-[8.5px] text-[#C4A472]">
+            <span
+              className="editorial-mono block text-[8.5px] font-medium"
+              style={{ color: accentGold }}
+            >
               KEYWORD OF 2026
             </span>
-            <span className="font-display block text-[16px] leading-tight tracking-[0.06em] text-[#EDE9E0]/90 italic">
+            <span className="font-display block text-[16px] leading-tight tracking-[0.06em] text-[#1C1B19]/90 italic">
               {photoFeature.keywordEn}
             </span>
           </div>
         </div>
 
         {/* Playful editorial speech-callout ribbon */}
-        <div className="mt-2 inline-flex items-center gap-1.5 rounded-[2px] border border-[#CC3A28]/55 bg-[#CC3A28]/12 px-2.5 py-1 -rotate-[0.6deg]">
-          <span className="editorial-mono text-[8px] text-[#CC3A28]">QUOTE</span>
-          <p className="text-[11.5px] text-[#EDE9E0]/90">{photoFeature.intro}</p>
+        <div className="mt-2 inline-flex items-center gap-1.5 rounded-[2px] border border-[#C83E2B]/45 bg-[#FCFBF8] px-2.5 py-1 -rotate-[0.6deg] shadow-[2px_2px_0px_rgba(200,62,43,0.15)]">
+          <span className="editorial-mono text-[8px] font-medium text-[#C83E2B]">
+            QUOTE
+          </span>
+          <p className="text-[11.5px] text-[#1C1B19]">{photoFeature.intro}</p>
         </div>
       </div>
 
-      {/* Central Draggable 35mm / Polaroid Stack */}
+      {/* Central Draggable Bright-White Polaroid Stack */}
       <div className="relative z-10 my-2 flex min-h-0 flex-1 items-center justify-center">
-        {/* Playful meme reaction toast on card fling */}
         <AnimatePresence>
           {memeToast && (
             <motion.div
@@ -231,7 +238,7 @@ export function PhotoStackScreen({ profile }: PhotoStackScreenProps) {
               onAnimationComplete={() =>
                 setMemeToast((prev) => (prev?.id === memeToast.id ? null : prev))
               }
-              className="pointer-events-none absolute top-1 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-[2px] border border-[#CC3A28] bg-[#0E0E0D]/92 px-2.5 py-1 text-[10.5px] font-medium text-[#EDE9E0] shadow-[2px_2px_0px_#CC3A28]"
+              className="pointer-events-none absolute top-1 left-1/2 z-40 -translate-x-1/2 whitespace-nowrap rounded-[2px] border border-[#1C1B19] bg-[#1C1B19] px-2.5 py-1 text-[10.5px] font-medium text-[#F6F2EA] shadow-[2px_2px_0px_#C83E2B]"
             >
               {memeToast.text}
             </motion.div>
@@ -239,7 +246,7 @@ export function PhotoStackScreen({ profile }: PhotoStackScreenProps) {
         </AnimatePresence>
 
         <SparkleCluster
-          color="#CC3A28"
+          color="#C83E2B"
           className="pointer-events-none absolute bottom-3 left-0 h-8 w-8 opacity-75"
         />
 
@@ -275,13 +282,13 @@ export function PhotoStackScreen({ profile }: PhotoStackScreenProps) {
                   rotate: angle,
                   scale,
                   y: yOffset,
-                  opacity: Math.max(0.45, 1 - stackDepth * 0.18),
+                  opacity: Math.max(0.55, 1 - stackDepth * 0.15),
                 }}
                 transition={{ type: 'spring', stiffness: 300, damping: 28 }}
                 style={{ zIndex: 20 - stackDepth }}
-                className="pointer-events-none absolute w-[min(276px,74vw)] rounded-[2px] bg-[#F5F1E8] p-2.5 pb-3 text-[#161614] shadow-[0_14px_34px_rgba(0,0,0,0.45)]"
+                className="pointer-events-none absolute w-[min(276px,74vw)] rounded-[2px] border border-[rgba(28,27,25,0.1)] bg-[#FCFBF8] p-2.5 pb-3 text-[#1C1B19] shadow-[0_10px_24px_rgba(28,27,25,0.08)]"
               >
-                <div className="aspect-[4/5] max-h-[36dvh] w-full overflow-hidden bg-[#141413]">
+                <div className="aspect-[4/5] max-h-[36dvh] w-full overflow-hidden bg-[#E3DDD0]">
                   <DarkroomImage
                     src={photo.image}
                     alt={photo.caption}
@@ -290,14 +297,14 @@ export function PhotoStackScreen({ profile }: PhotoStackScreenProps) {
                     className="h-full w-full"
                   />
                 </div>
-                <div className="mt-2.5 border-t border-[rgba(22,22,20,0.12)] pt-2">
-                  <span className="editorial-mono block truncate text-[8.5px] text-[#6E6A62]">
+                <div className="mt-2.5 border-t border-[rgba(28,27,25,0.12)] pt-2">
+                  <span className="editorial-mono block truncate text-[7.6px] text-[#706B62]">
                     {photo.frameCode} · {photo.exif}
                   </span>
-                  <p className="mt-1 line-clamp-2 text-[11.5px] leading-[1.55] text-[#161614]">
+                  <p className="mt-1 line-clamp-2 text-[11.5px] leading-[1.55] text-[#1C1B19]">
                     {photo.caption}
                   </p>
-                  <span className="editorial-mono mt-1 block text-[8px] text-[#6E6A62]/80">
+                  <span className="editorial-mono mt-1 block text-[8px] text-[#706B62]">
                     {photo.location}
                   </span>
                 </div>
@@ -307,13 +314,13 @@ export function PhotoStackScreen({ profile }: PhotoStackScreenProps) {
       </div>
 
       {/* Bottom Counter & Tap Fallback */}
-      <div className="relative z-10 flex shrink-0 items-center justify-between border-t border-[rgba(237,233,224,0.16)] pt-2.5">
+      <div className="relative z-10 flex shrink-0 items-center justify-between border-t border-[rgba(28,27,25,0.14)] pt-2.5">
         <div>
-          <span className="editorial-mono block text-[10px] text-[#EDE9E0]">
+          <span className="editorial-mono block text-[10px] font-medium text-[#1C1B19]">
             FRAME {String(topOrigIndex + 1).padStart(2, '0')} /{' '}
             {String(photos.length).padStart(2, '0')}
           </span>
-          <span className="editorial-mono text-[8.5px] text-[#8E897F]">
+          <span className="editorial-mono text-[8.5px] text-[#706B62]">
             ← 左右拖拽甩飞相卡 →
           </span>
         </div>
@@ -321,7 +328,7 @@ export function PhotoStackScreen({ profile }: PhotoStackScreenProps) {
         <button
           type="button"
           onClick={() => externalFlingRef.current?.(-1)}
-          className="editorial-mono min-h-[38px] cursor-pointer rounded-[2px] border border-[#EDE9E0] bg-transparent px-3 py-1.5 text-[10px] text-[#EDE9E0] shadow-[2px_2px_0px_#C4A472] transition-colors hover:bg-[#EDE9E0] hover:text-[#0E0E0D] active:bg-[#EDE9E0] active:text-[#0E0E0D]"
+          className="editorial-mono min-h-[38px] cursor-pointer rounded-[2px] border border-[#1C1B19] bg-[#1C1B19] px-3 py-1.5 text-[10px] text-[#F6F2EA] shadow-[2px_2px_0px_#B5945B] transition-opacity hover:opacity-85 active:translate-x-[1px] active:translate-y-[1px]"
         >
           下一张 →
         </button>

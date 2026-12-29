@@ -1,29 +1,25 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { resolveProfileFromHash } from './data';
 import { MagazineShell, type ScreenMeta } from './components/shell/MagazineShell';
 import { CoverScreen } from './screens/CoverScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { ChronicleScreen } from './screens/ChronicleScreen';
 import { PhotoStackScreen } from './screens/PhotoStackScreen';
+import { NikonViewfinderScreen } from './screens/NikonViewfinderScreen';
 import { ContactSheetScreen } from './screens/ContactSheetScreen';
 import { GptColumnScreen } from './screens/GptColumnScreen';
+import { PaddockColumnScreen } from './screens/PaddockColumnScreen';
 import { DrinkAuditScreen } from './screens/DrinkAuditScreen';
 import { AwardCardScreen } from './screens/AwardCardScreen';
-
-const SCREENS: ScreenMeta[] = [
-  { index: 0, code: '00', label: 'COVER', theme: 'dark' },
-  { index: 1, code: '01', label: 'PROFILE', theme: 'light' },
-  { index: 2, code: '02', label: 'CHRONICLE', theme: 'light' },
-  { index: 3, code: '03', label: 'FEATURE', theme: 'dark' },
-  { index: 4, code: '04', label: 'CONTACT SHEET', theme: 'dark' },
-  { index: 5, code: '05', label: 'Q&A COLUMN', theme: 'light' },
-  { index: 6, code: '06', label: 'FIELD AUDIT', theme: 'light' },
-  { index: 7, code: '07', label: 'ANNUAL AWARD', theme: 'dark' },
-];
+import {
+  playPageFlip,
+  playUnseal,
+  setSfxEnabled,
+  unlockSfx,
+} from './utils/sfx';
 
 export default function App() {
   const [routeHash, setRouteHash] = useState(() => window.location.hash);
-  // Derive profile directly from hash so Vite HMR updates to friend1.ts/friend2.ts appear immediately
   const profile = resolveProfileFromHash(routeHash);
   const [currentIndex, setCurrentIndex] = useState(0);
 
@@ -31,7 +27,40 @@ export default function App() {
   const [audioAvailable, setAudioAvailable] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
 
-  // Sync Hash Route (#/friend1, #/friend2)
+  const screens: ScreenMeta[] = useMemo(() => {
+    const isNikon = profile.featureMode === 'nikon-viewfinder';
+    const isPaddock = profile.columnMode === 'paddock-vip';
+    return [
+      { index: 0, code: '00', label: 'COVER', paper: 'oatmeal' },
+      { index: 1, code: '01', label: 'PROFILE', paper: 'ivory' },
+      { index: 2, code: '02', label: 'CHRONICLE', paper: 'ivory' },
+      {
+        index: 3,
+        code: '03',
+        label: isNikon ? 'NIKON FINDER' : 'FEATURE',
+        paper: 'oatmeal',
+      },
+      { index: 4, code: '04', label: 'GALLERY ARCHIVE', paper: 'oatmeal' },
+      {
+        index: 5,
+        code: '05',
+        label: isPaddock ? 'PADDOCK VIP' : 'Q&A COLUMN',
+        paper: 'ivory',
+      },
+      { index: 6, code: '06', label: 'FIELD AUDIT', paper: 'ivory' },
+      { index: 7, code: '07', label: 'ANNUAL AWARD', paper: 'oatmeal' },
+    ];
+  }, [profile.columnMode, profile.featureMode]);
+
+  // Sync page title per edition
+  useEffect(() => {
+    document.title =
+      profile.slug === 'friend2'
+        ? 'THE 2026 ANNUAL · 李雅琪年度颁奖特刊'
+        : 'THE 2026 ANNUAL · 刘嘉欣年度颁奖特刊';
+  }, [profile.slug]);
+
+  // Sync Hash Route (#/friend1, #/friend2, #/2026/yaqi)
   useEffect(() => {
     const handleHashChange = () => {
       setRouteHash(window.location.hash);
@@ -50,8 +79,13 @@ export default function App() {
 
   // Unseal cover synchronously inside user click stack (iOS / WeChat audio policy compliant)
   const handleUnseal = useCallback(() => {
+    unlockSfx();
+    setSfxEnabled(true);
+    playUnseal();
+
     const audio = audioRef.current;
     if (audio) {
+      audio.volume = 0.55;
       audio
         .play()
         .then(() => {
@@ -59,10 +93,15 @@ export default function App() {
           setIsPlaying(true);
         })
         .catch(() => {
-          // Silently ignore if audio file does not exist yet or playback blocked
+          // Silently ignore if autoplay blocked
         });
     }
     setCurrentIndex(1);
+  }, []);
+
+  const handleNavigate = useCallback((nextIdx: number) => {
+    playPageFlip();
+    setCurrentIndex(nextIdx);
   }, []);
 
   const handleToggleAudio = useCallback(() => {
@@ -71,13 +110,20 @@ export default function App() {
     if (isPlaying) {
       audio.pause();
       setIsPlaying(false);
+      setSfxEnabled(false);
     } else {
+      setSfxEnabled(true);
       audio
         .play()
         .then(() => setIsPlaying(true))
         .catch(() => setIsPlaying(false));
     }
   }, [audioAvailable, isPlaying]);
+
+  const accentColor =
+    profile.slug === 'friend2'
+      ? profile.theme?.accentGold ?? '#D48A27'
+      : profile.theme?.accentRed ?? '#C83E2B';
 
   const renderInnerScreen = () => {
     switch (currentIndex) {
@@ -86,11 +132,19 @@ export default function App() {
       case 2:
         return <ChronicleScreen profile={profile} />;
       case 3:
-        return <PhotoStackScreen profile={profile} />;
+        return profile.featureMode === 'nikon-viewfinder' ? (
+          <NikonViewfinderScreen profile={profile} />
+        ) : (
+          <PhotoStackScreen profile={profile} />
+        );
       case 4:
         return <ContactSheetScreen profile={profile} />;
       case 5:
-        return <GptColumnScreen profile={profile} />;
+        return profile.columnMode === 'paddock-vip' ? (
+          <PaddockColumnScreen profile={profile} />
+        ) : (
+          <GptColumnScreen profile={profile} />
+        );
       case 6:
         return <DrinkAuditScreen profile={profile} />;
       case 7:
@@ -103,6 +157,7 @@ export default function App() {
   return (
     <>
       <audio
+        key={profile.bgmSrc}
         ref={audioRef}
         src={profile.bgmSrc}
         loop
@@ -116,9 +171,10 @@ export default function App() {
       />
 
       <MagazineShell
-        screens={SCREENS}
+        screens={screens}
         currentIndex={currentIndex}
-        onNavigate={setCurrentIndex}
+        onNavigate={handleNavigate}
+        accentColor={accentColor}
         audioAvailable={audioAvailable}
         isPlaying={isPlaying}
         onToggleAudio={handleToggleAudio}

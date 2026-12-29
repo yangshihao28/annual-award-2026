@@ -10,12 +10,16 @@ import {
   RotatingSeal,
   SparkleCluster,
 } from '../components/ui/ZineDoodles';
+import { playCardFlip, playPop } from '../utils/sfx';
 
 interface AwardCardScreenProps {
   profile: FriendProfile;
 }
 
 export function AwardCardScreen({ profile }: AwardCardScreenProps) {
+  const isJiaxin = profile.slug === 'friend1';
+  const accentGold = profile.theme?.accentGold ?? '#B5945B';
+
   const [isFlipped, setIsFlipped] = useState(false);
   const [isExporting, setIsExporting] = useState(false);
   const [posterUrl, setPosterUrl] = useState<string | null>(null);
@@ -23,8 +27,14 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
 
   const exportRef = useRef<HTMLDivElement | null>(null);
 
+  const handleToggleFlip = () => {
+    playCardFlip();
+    setIsFlipped((f) => !f);
+  };
+
   const handleExportPoster = async () => {
     if (!exportRef.current || isExporting) return;
+    playPop();
     setIsExporting(true);
     setExportError(null);
     try {
@@ -32,7 +42,7 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
       const dataUrl = await toPng(exportRef.current, {
         pixelRatio: 2,
         cacheBust: true,
-        backgroundColor: '#0E0E0D',
+        backgroundColor: '#F6F2EA',
       });
       setPosterUrl(dataUrl);
     } catch {
@@ -43,18 +53,18 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
   };
 
   return (
-    <div className="bg-darkroom-grid relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 text-[#EDE9E0]">
-      {/* Restrained Muted-Gold Radial Spotlight */}
+    <div className="bg-paper-oatmeal relative flex h-full w-full flex-col justify-between overflow-hidden px-5 py-3.5 text-[#1C1B19]">
+      {/* Soft Sunlit Warm Halo Behind Pearl Collector Card */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 46%, rgba(196,164,114,0.15) 0%, transparent 65%)',
+            'radial-gradient(circle at 50% 46%, rgba(255,252,245,0.85) 0%, transparent 70%)',
         }}
       />
 
-      {/* Ambient Editorial Ornaments + Drifting Gold Dust Motes */}
+      {/* Ambient Editorial Ornaments + Soft Sunlit Dust Motes */}
       {[
         { left: '14%', top: '26%', delay: 0, dur: 4.8 },
         { left: '84%', top: '34%', delay: 1.1, dur: 5.4 },
@@ -64,68 +74,71 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
         <motion.span
           key={idx}
           aria-hidden="true"
-          style={{ left: mote.left, top: mote.top }}
-          animate={{ y: [0, -14, 0], opacity: [0.18, 0.72, 0.18] }}
+          style={{ left: mote.left, top: mote.top, backgroundColor: accentGold }}
+          animate={{ y: [0, -14, 0], opacity: [0.22, 0.72, 0.22] }}
           transition={{
             duration: mote.dur,
             repeat: Infinity,
             delay: mote.delay,
             ease: 'easeInOut',
           }}
-          className="pointer-events-none absolute z-0 h-1 w-1 rounded-full bg-[#C4A472]"
+          className="pointer-events-none absolute z-0 h-1.5 w-1.5 rounded-full"
         />
       ))}
 
       <RotatingSeal
-        idSuffix="award-jiaxin"
+        idSuffix={`award-${profile.slug}`}
         ringText={
-          profile.slug === 'friend1'
+          isJiaxin
             ? '★ 2027 OFFER 收割机 · 祝你一路持续加薪 · '
-            : '★ 2027 ANNUAL EDITION · SPECIAL AWARD · '
+            : '★ 2027 千杯不醉酒神 · 敬热闹与义气 · '
         }
-        centerTop={profile.slug === 'friend1' ? '加薪' : '2027'}
-        centerBottom={profile.slug === 'friend1' ? '2027' : 'AWARD'}
-        color="#C4A472"
+        centerTop={isJiaxin ? '加薪' : '酒神'}
+        centerBottom="2027"
+        color={accentGold}
         size={82}
-        className="absolute right-1 bottom-16 z-0 opacity-65"
+        className="absolute right-1 bottom-16 z-0 opacity-75"
       />
       <SparkleCluster
-        color="#C4A472"
-        className="pointer-events-none absolute top-20 left-2 z-0 h-8 w-8 opacity-65"
+        color={accentGold}
+        className="pointer-events-none absolute top-20 left-2 z-0 h-8 w-8 opacity-75"
       />
       <ButterflyDoodle
-        color="#CC3A28"
+        color="#C83E2B"
         className="pointer-events-none absolute bottom-20 left-2 z-0 h-8 w-9 -rotate-[16deg] opacity-55"
       />
 
       {/* Top Section Header */}
-      <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-[rgba(237,233,224,0.16)] pb-2">
-        <span className="editorial-mono text-[9px] text-[#C4A472]">
-          FINALE · {profile.slug === 'friend1' ? '颁给你的年度大奖' : 'ANNUAL AWARD'}
+      <div className="relative z-10 flex shrink-0 items-center justify-between border-b border-[rgba(28,27,25,0.14)] pb-2">
+        <span
+          className="editorial-mono text-[9px] font-medium"
+          style={{ color: accentGold }}
+        >
+          FINALE · 颁给你的年度大奖
         </span>
-        <span className="editorial-mono text-[8.5px] text-[#8E897F]">
+        <span className="editorial-mono text-[8.5px] text-[#706B62]">
           {profile.award.serialNo}
         </span>
       </div>
 
-      {/* Center 3D HoloCard */}
+      {/* Center 3D Sunlit Pearl-Gold HoloCard */}
       <div className="relative z-10 my-2 flex min-h-0 flex-1 flex-col items-center justify-center">
         <HoloCard
           profile={profile}
           isFlipped={isFlipped}
-          onToggleFlip={() => setIsFlipped((f) => !f)}
+          onToggleFlip={handleToggleFlip}
         />
         {exportError && (
-          <p className="mt-2 text-[11px] text-[#CC3A28]">{exportError}</p>
+          <p className="mt-2 text-[11px] text-[#C83E2B]">{exportError}</p>
         )}
       </div>
 
       {/* Bottom Action Buttons */}
-      <div className="relative z-10 flex shrink-0 items-center gap-2.5 border-t border-[rgba(237,233,224,0.16)] pt-3">
+      <div className="relative z-10 flex shrink-0 items-center gap-2.5 border-t border-[rgba(28,27,25,0.14)] pt-3">
         <button
           type="button"
-          onClick={() => setIsFlipped((f) => !f)}
-          className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[rgba(237,233,224,0.34)] bg-[#0E0E0D]/80 px-3 py-2 text-[#EDE9E0] transition-colors hover:border-[#EDE9E0] active:bg-[#EDE9E0]/10"
+          onClick={handleToggleFlip}
+          className="flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[#1C1B19]/35 bg-[#FCFBF8] px-3 py-2 text-[#1C1B19] transition-colors hover:border-[#1C1B19] active:bg-[#F6F2EA]"
         >
           <RefreshCw className="h-3.5 w-3.5" strokeWidth={1.6} />
           <span className="editorial-title text-[12px] font-semibold">
@@ -137,7 +150,8 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
           type="button"
           onClick={handleExportPoster}
           disabled={isExporting}
-          className="flex min-h-[44px] flex-[1.25] cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[#C4A472] bg-[#C4A472] px-3 py-2 text-[#0E0E0D] shadow-[3px_3px_0px_#CC3A28] transition-opacity hover:opacity-90 disabled:opacity-60"
+          style={{ boxShadow: `3px 3px 0px ${accentGold}` }}
+          className="flex min-h-[44px] flex-[1.25] cursor-pointer items-center justify-center gap-1.5 rounded-[2px] border border-[#1C1B19] bg-[#1C1B19] px-3 py-2 text-[#F6F2EA] transition-opacity hover:opacity-90 disabled:opacity-60"
         >
           {isExporting ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" strokeWidth={1.8} />
@@ -145,15 +159,15 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
             <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
           )}
           <span className="editorial-title text-[12px] font-bold">
-            {isExporting ? '暗房冲印中...' : '保存纪念封底'}
+            {isExporting ? '印制封底中...' : '保存纪念封底'}
           </span>
         </button>
       </div>
 
-      {/* Off-screen Flat High-Res Export Poster */}
+      {/* Off-screen Flat High-Res Sunlit Export Poster */}
       <ExportPoster ref={exportRef} profile={profile} />
 
-      {/* Darkroom Preview Modal via Portal */}
+      {/* Warm-White Frosted Export Preview Modal via Portal */}
       {typeof document !== 'undefined' &&
         createPortal(
           <AnimatePresence>
@@ -164,7 +178,7 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setPosterUrl(null)}
-                className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[#0A0A09]/95 px-5 py-6 text-[#EDE9E0] backdrop-blur-sm"
+                className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[#F6F2EA]/95 px-5 py-6 text-[#1C1B19] backdrop-blur-md"
               >
                 <motion.div
                   initial={{ scale: 0.94, opacity: 0 }}
@@ -175,20 +189,26 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
                   className="flex max-h-full w-full max-w-[340px] flex-col items-center"
                 >
                   <div className="mb-2.5 flex w-full items-center justify-between">
-                    <span className="editorial-mono text-[9.5px] text-[#C4A472]">
-                      DARKROOM PRINT · READY
+                    <span
+                      className="editorial-mono text-[9.5px] font-medium"
+                      style={{ color: accentGold }}
+                    >
+                      ARCHIVAL PRINT · READY
                     </span>
                     <button
                       type="button"
                       onClick={() => setPosterUrl(null)}
                       aria-label="关闭预览"
-                      className="flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-end text-[#EDE9E0] hover:opacity-70"
+                      className="flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-end text-[#1C1B19] hover:opacity-65"
                     >
                       <X className="h-5 w-5" strokeWidth={1.6} />
                     </button>
                   </div>
 
-                  <div className="overflow-hidden rounded-[2px] border border-[#C4A472]/45 bg-[#0E0E0D] p-1 shadow-[0_24px_64px_rgba(0,0,0,0.75)]">
+                  <div
+                    className="overflow-hidden rounded-[2px] bg-[#FCFBF8] p-1.5 shadow-[0_20px_56px_rgba(28,27,25,0.16)]"
+                    style={{ border: `1px solid ${accentGold}80` }}
+                  >
                     <img
                       src={posterUrl}
                       alt="2026 年度纪念封底"
@@ -196,7 +216,7 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
                     />
                   </div>
 
-                  <p className="mt-3 text-center text-[12px] font-medium text-[#EDE9E0]">
+                  <p className="mt-3 text-center text-[12px] font-medium text-[#1C1B19]">
                     手机端长按上方图片即可保存到相册
                   </p>
 
@@ -204,7 +224,7 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
                     <a
                       href={posterUrl}
                       download={`2026-annual-award-${profile.slug}.png`}
-                      className="editorial-mono flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-[2px] border border-[#EDE9E0] bg-[#EDE9E0] px-3 text-[10px] font-medium text-[#0E0E0D] transition-opacity hover:opacity-90"
+                      className="editorial-mono flex min-h-[40px] flex-1 items-center justify-center gap-1.5 rounded-[2px] border border-[#1C1B19] bg-[#1C1B19] px-3 text-[10px] font-medium text-[#F6F2EA] transition-opacity hover:opacity-90"
                     >
                       <Download className="h-3.5 w-3.5" strokeWidth={1.8} />
                       <span>桌面端下载 PNG</span>
@@ -212,7 +232,7 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
                     <button
                       type="button"
                       onClick={() => setPosterUrl(null)}
-                      className="editorial-mono flex min-h-[40px] cursor-pointer items-center justify-center rounded-[2px] border border-[rgba(237,233,224,0.28)] px-4 text-[10px] text-[#EDE9E0] hover:border-[#EDE9E0]"
+                      className="editorial-mono flex min-h-[40px] cursor-pointer items-center justify-center rounded-[2px] border border-[rgba(28,27,25,0.28)] bg-[#FCFBF8] px-4 text-[10px] text-[#1C1B19] hover:border-[#1C1B19]"
                     >
                       关闭
                     </button>

@@ -4,12 +4,12 @@ export function FilmGrainOverlay() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-50"
       style={{
-        opacity: 0.038,
-        mixBlendMode: 'overlay',
+        opacity: 0.028,
+        mixBlendMode: 'multiply',
       }}
     >
       <svg className="h-full w-full" xmlns="http://www.w3.org/2000/svg">
-        <filter id="editorial-film-grain">
+        <filter id="editorial-cotton-grain">
           <feTurbulence
             type="fractalNoise"
             baseFrequency="0.85"
@@ -17,7 +17,7 @@ export function FilmGrainOverlay() {
             stitchTiles="stitch"
           />
         </filter>
-        <rect width="100%" height="100%" filter="url(#editorial-film-grain)" />
+        <rect width="100%" height="100%" filter="url(#editorial-cotton-grain)" />
       </svg>
     </div>
   );

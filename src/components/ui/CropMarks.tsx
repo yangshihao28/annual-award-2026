@@ -1,7 +1,3 @@
-interface CropMarksProps {
-  theme: 'dark' | 'light';
-}
-
 function CrossMark({ color }: { color: string }) {
   return (
     <svg width="8" height="8" viewBox="0 0 8 8" fill="none" aria-hidden="true">
@@ -11,9 +7,8 @@ function CrossMark({ color }: { color: string }) {
   );
 }
 
-export function CropMarks({ theme }: CropMarksProps) {
-  const color =
-    theme === 'dark' ? 'rgba(237, 233, 224, 0.32)' : 'rgba(22, 22, 20, 0.28)';
+export function CropMarks() {
+  const color = 'rgba(28, 27, 25, 0.24)';
 
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30">

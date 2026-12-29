@@ -6,6 +6,13 @@ export const friend1Profile: FriendProfile = {
   recipientName: 'TO: 刘嘉欣 · MISS JIAXIN',
   senderCredit: '我为你拍下并整理的 2026 年度特刊',
   bgmSrc: './assets/friend1/bgm.mp3',
+  bgmTitle: 'Sunlit Blossom Waltz',
+  theme: {
+    accentGold: '#B5945B',
+    accentRed: '#C83E2B',
+  },
+  featureMode: 'photo-stack',
+  columnMode: 'gpt-chat',
   cover: {
     image: './assets/friend1/cover.webp',
     subtitle: 'FOR 刘嘉欣 · INFP BUTTERFLY',
@@ -225,9 +232,12 @@ export const friend1Profile: FriendProfile = {
     stampSub: '2027 免费续费',
   },
   drinkAudit: {
+    mode: 'lightweight',
+    kicker: 'FIELD AUDIT · ALCOHOL TOLERANCE',
     headline: '酒桌战力实测报告',
     maxCapacityPercent: 15,
     stampText: '战力清零 · 瞬间趴菜',
+    stampSub: 'LIMIT REACHED · 15% MAX',
     warmFootnote:
       '虽然实测你酒量只有 15%（又菜又爱玩预备役），但只要有你在的局，我永远觉得气氛最舒服、快乐浓度直接拉满 200%！',
     koStickerImage: './assets/friend1/sticker-ko.webp',

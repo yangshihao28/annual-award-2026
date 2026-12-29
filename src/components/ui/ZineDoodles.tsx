@@ -317,9 +317,9 @@ export function JiaxinLuckyTag({
   variant?: 'vermilion' | 'gold' | 'ink';
 }) {
   const styles = {
-    vermilion: 'border-[#CC3A28] bg-[#CC3A28]/10 text-[#CC3A28]',
-    gold: 'border-[#C4A472] bg-[#C4A472]/12 text-[#C4A472]',
-    ink: 'border-[#161614] bg-[#161614] text-[#F3EFE6]',
+    vermilion: 'border-[#C83E2B] bg-[#FCFBF8]/90 text-[#C83E2B]',
+    gold: 'border-[#B5945B] bg-[#B5945B]/14 text-[#7D5E26]',
+    ink: 'border-[#1C1B19] bg-[#1C1B19] text-[#F6F2EA]',
   }[variant];
 
   return (
@@ -353,6 +353,85 @@ export function ChronicleChapterDoodle({
   className?: string;
   color?: string;
 }) {
+  if (nodeId.includes('nikon')) {
+    // Telephoto lens barrel + cute perched little bird on branch!
+    return (
+      <svg viewBox="0 0 58 42" fill="none" aria-hidden="true" className={className}>
+        {/* Telephoto lens */}
+        <rect x="6" y="18" width="22" height="12" rx="1.5" stroke={color} strokeWidth="1.3" />
+        <rect x="28" y="15" width="9" height="18" rx="1" stroke={color} strokeWidth="1.3" />
+        <line x1="12" y1="18" x2="12" y2="30" stroke="#D48A27" strokeWidth="1.5" />
+        <line x1="16" y1="18" x2="16" y2="30" stroke={color} strokeWidth="0.9" strokeDasharray="2 2" />
+        {/* Tiny perched bird */}
+        <path
+          d="M42 15C44 11 49 11 51 14C52 16 50 19 46 20L41 21L42 15Z"
+          stroke={color}
+          strokeWidth="1.25"
+          strokeLinejoin="round"
+        />
+        <path d="M51 14L54 13.5L51.5 16" stroke="#C83E2B" strokeWidth="1.2" strokeLinecap="round" />
+        <circle cx="48.5" cy="14" r="0.9" fill={color} />
+        <line x1="40" y1="24" x2="54" y2="21" stroke={color} strokeWidth="1" strokeLinecap="round" opacity="0.6" />
+      </svg>
+    );
+  }
+  if (nodeId.includes('quzhou')) {
+    // Plot-twist sweet hearts + sparkle burst!
+    return (
+      <svg viewBox="0 0 54 40" fill="none" aria-hidden="true" className={className}>
+        <path
+          d="M22 30C15 24.5 11 20.5 11 16.2C11 13.2 13.4 11 16.2 11C18.2 11 20 12.1 22 14C24 12.1 25.8 11 27.8 11C30.6 11 33 13.2 33 16.2C33 20.5 29 24.5 22 30Z"
+          stroke="#C83E2B"
+          strokeWidth="1.35"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M41 10L42.2 14L46.2 15.2L42.2 16.4L41 20.4L39.8 16.4L35.8 15.2L39.8 14L41 10Z"
+          fill="#D48A27"
+        />
+        <circle cx="42" cy="28" r="2" stroke={color} strokeWidth="1.1" />
+      </svg>
+    );
+  }
+  if (nodeId.includes('paddock')) {
+    // Checkered race flag + VIP pass star
+    return (
+      <svg viewBox="0 0 54 40" fill="none" aria-hidden="true" className={className}>
+        <line x1="12" y1="8" x2="12" y2="34" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
+        <path
+          d="M12 10C19 7 26 13 36 10V23C26 26 19 20 12 23V10Z"
+          stroke={color}
+          strokeWidth="1.3"
+          strokeLinejoin="round"
+        />
+        <rect x="13" y="11" width="6" height="5" fill={color} opacity="0.85" />
+        <rect x="25" y="12" width="6" height="5" fill={color} opacity="0.85" />
+        <rect x="19" y="16" width="6" height="5" fill="#C83E2B" opacity="0.85" />
+        <path d="M44 12L45 15L48 16L45 17L44 20L43 17L40 16L43 15L44 12Z" fill="#D48A27" />
+      </svg>
+    );
+  }
+  if (nodeId === 'yaqi-yunnan') {
+    // Sunlit Yunnan clouds & mountain peaks
+    return (
+      <svg viewBox="0 0 54 40" fill="none" aria-hidden="true" className={className}>
+        <circle cx="40" cy="11" r="4" stroke="#D48A27" strokeWidth="1.3" />
+        <path
+          d="M6 32L18 17L28 28L37 18L49 32H6Z"
+          stroke={color}
+          strokeWidth="1.25"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M10 15H22C24 15 25.5 13.7 25.5 12C25.5 10.4 24.2 9.2 22.5 9.2C22 7.2 20.1 6 18 6C15.5 6 13.6 7.8 13.4 10.1C11.4 10.3 10 11.7 10 13.4C10 14.3 10.2 15 10 15Z"
+          stroke={color}
+          strokeWidth="1.15"
+          strokeLinejoin="round"
+          opacity="0.7"
+        />
+      </svg>
+    );
+  }
   if (nodeId.includes('origin')) {
     // Open notebook + "+1" sparkle
     return (
@@ -528,13 +607,42 @@ export function CameraFlashDoodle({
 /** Vintage editorial corner flourish for Award Certificate & ExportPoster */
 export function CertificateCorner({
   className = '',
-  color = '#C4A472',
+  color = '#B5945B',
 }: DoodleProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className={className}>
       <path d="M2 20V2H20" stroke={color} strokeWidth="1.2" />
       <path d="M2 8H8V2" stroke={color} strokeWidth="0.9" opacity="0.7" />
       <circle cx="5" cy="5" r="1.2" fill={color} />
+    </svg>
+  );
+}
+
+/** Playful celebratory bubbles & cheers starburst for bottomless Drink Audit */
+export function CheersBurstDoodle({
+  className = '',
+  color = '#D48A27',
+}: DoodleProps) {
+  return (
+    <svg viewBox="0 0 160 54" fill="none" aria-hidden="true" className={className}>
+      <path
+        d="M80 4L82 12L90 14L82 16L80 24L78 16L70 14L78 12L80 4Z"
+        fill={color}
+      />
+      <path
+        d="M44 12L45.3 17L50 18.3L45.3 19.6L44 24.6L42.7 19.6L38 18.3L42.7 17L44 12Z"
+        fill="#C83E2B"
+      />
+      <path
+        d="M118 10L119.3 15L124 16.3L119.3 17.6L118 22.6L116.7 17.6L112 16.3L116.7 15L118 10Z"
+        fill="#C83E2B"
+      />
+      <circle cx="60" cy="30" r="3.5" stroke={color} strokeWidth="1.3" />
+      <circle cx="100" cy="28" r="4" stroke={color} strokeWidth="1.3" />
+      <circle cx="28" cy="30" r="2.2" fill="#1C1B19" opacity="0.65" />
+      <circle cx="132" cy="29" r="2.2" fill="#1C1B19" opacity="0.65" />
+      <path d="M64 11C61 7 58 6 55 7" stroke="#1C1B19" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M96 11C99 7 102 6 105 7" stroke="#1C1B19" strokeWidth="1.2" strokeLinecap="round" />
     </svg>
   );
 }
