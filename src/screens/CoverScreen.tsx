@@ -22,8 +22,8 @@ interface CoverScreenProps {
   onUnseal: () => void;
 }
 
-const JIAXIN_POPS = ['加薪 +¥8888!', '神仙 OFFER +1 ✦', '吸一口加薪欧气!', '面试稳过 ★'];
-const YAQI_POPS = ['宝剑哥出击 ⚔️', '小太阳能量 +100% ☀', '来喝一杯吗 🍻', '600mm 合焦成功!'];
+const JIAXIN_POPS = ['明年顺利加薪!', 'Offer 快点来 ✦', '沾一口加薪好运', '面试稳稳过 ★'];
+const YAQI_POPS = ['宝剑哥上线 ⚔️', '小太阳来喽 ☀', '来喝一杯吗 🍻', '老板搬两箱啤酒!'];
 
 export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
   const isJiaxin = profile.slug === 'friend1';
@@ -61,12 +61,12 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
             <button
               type="button"
               onClick={handleLuckyTap}
-              title="点击召唤宝剑哥与小太阳能量"
+              title="点一下看看彩蛋"
               className="flex cursor-pointer items-center gap-1 rounded-[2px] border border-[#2F6B4F] bg-[#2F6B4F] px-2 py-0.5 text-[#FCFBF8] shadow-[2px_2px_0px_#D48A27] transition-transform active:scale-95"
             >
               <span className="text-[10px]">☀</span>
               <span className="editorial-mono text-[8.5px] font-medium">
-                宝剑哥充能 · 点我
+                宝剑哥 · 点我
               </span>
             </button>
 
@@ -174,11 +174,18 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
         {/* Bottom Barcode & Solid Sunlit-Amber Offset Unseal CTA */}
         <div className="relative z-10 shrink-0 border-t-2 border-[#1C1B19]/18 pt-3">
           <div className="flex items-end justify-between gap-2">
-            <div className="flex min-w-0 flex-col gap-1">
-              <Barcode color="#1C1B19" width={72} height={20} />
-              <span className="editorial-mono whitespace-nowrap text-[8px] text-[#706B62]">
-                2025.09 — 2026.12 · NIKON Z
-              </span>
+            <div className="flex min-w-0 items-center gap-2">
+              <img
+                src="./assets/friend2/nikon-logo.svg"
+                alt="Nikon 官方标志"
+                className="h-8 w-8 shrink-0 rounded-[2px] border border-[#1C1B19]/25 shadow-xs"
+              />
+              <div className="flex min-w-0 flex-col gap-0.5">
+                <Barcode color="#1C1B19" width={66} height={17} />
+                <span className="editorial-mono whitespace-nowrap text-[7.8px] text-[#706B62]">
+                  2025.09 — 2026.12
+                </span>
+              </div>
             </div>
 
             <button
@@ -235,7 +242,7 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
             className="cursor-pointer transition-transform active:scale-95"
           >
             <JiaxinLuckyTag
-              label="逢面必加薪 · 点我吸欧气"
+              label="见面沾加薪 · 点我"
               variant="vermilion"
               className="-rotate-1"
             />
@@ -357,7 +364,7 @@ export function CoverScreen({ profile, onUnseal }: CoverScreenProps) {
           </div>
 
           <div className="editorial-mono pointer-events-none absolute -bottom-3 left-2 rounded-[1px] border border-[#1C1B19]/15 bg-[#1C1B19] px-1.5 py-0.5 text-[7.5px] font-medium text-[#F6F2EA] rotate-[1.4deg]">
-            OFFER 速来 · 实习求职好运刊 ★
+            祝你顺利拿 Offer 加薪 ★
           </div>
 
           <RotatingSeal

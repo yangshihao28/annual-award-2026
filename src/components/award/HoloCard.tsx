@@ -218,7 +218,7 @@ export function HoloCard({ profile, isFlipped, onToggleFlip }: HoloCardProps) {
                   ) : (
                     <span className="editorial-mono inline-flex items-center gap-1 rounded-[2px] border border-[#2F6B4F] bg-[#2F6B4F] px-2 py-0.5 text-[8.5px] font-medium text-[#FCFBF8]">
                       <span>⚔</span>
-                      <span>宝剑哥 · 小太阳酒神</span>
+                      <span>ENFJ 宝剑哥 · 小太阳</span>
                     </span>
                   )}
                 </div>
@@ -233,7 +233,7 @@ export function HoloCard({ profile, isFlipped, onToggleFlip }: HoloCardProps) {
                   {award.serialNo}
                 </span>
                 <span className="mt-0.5 block text-[9px] text-[#5A554E]">
-                  轻点卡片翻转，看看我写给你的新年来信
+                  点一下卡片翻面，看我写给你的话
                 </span>
               </div>
             </div>

@@ -24,11 +24,11 @@ const STACK_ANGLES = [0, -3.4, 2.4, -1.8, 2.8];
 const STACK_SCALES = [1, 0.95, 0.9, 0.86, 0.82];
 const STACK_Y_OFFSETS = [0, 7, 14, 20, 24];
 const SHUTTER_MEMES = [
-  '人生照片 +1 ✦',
-  '氛围感直接拿捏!',
-  '主打一个零废片 ★',
-  '这构图太权威了!',
-  '松弛感天花板!',
+  '这张真好看 ✦',
+  '光线刚合适',
+  '直接拿去发朋友圈 ★',
+  '不用修图了',
+  '下一张也不错',
 ];
 
 function PhotoCorners() {

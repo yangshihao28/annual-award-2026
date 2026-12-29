@@ -77,30 +77,16 @@ export function NikonViewfinderScreen({ profile }: NikonViewfinderScreenProps) {
           </span>
         </div>
 
-        <div className="mt-1.5 flex items-center justify-between gap-2">
+        <div className="mt-1.5 flex items-center justify-between gap-2.5">
           <h2 className="editorial-title text-[19.5px] leading-[1.3] font-bold text-[#1C1B19]">
             {photoFeature.keywordCn}
           </h2>
-          {/* Mini telephoto + bird ink sketch */}
-          <svg
-            width="42"
-            height="28"
-            viewBox="0 0 58 40"
-            fill="none"
-            aria-hidden="true"
-            className="shrink-0 opacity-85"
-          >
-            <rect x="4" y="16" width="22" height="12" rx="1.5" stroke="#1C1B19" strokeWidth="1.4" />
-            <rect x="26" y="13" width="9" height="18" rx="1" stroke="#1C1B19" strokeWidth="1.4" />
-            <line x1="11" y1="16" x2="11" y2="28" stroke={accentGold} strokeWidth="2" />
-            <path
-              d="M42 14C44 10 49 10 51 13C52 15 50 18 46 19L41 20L42 14Z"
-              stroke="#1C1B19"
-              strokeWidth="1.3"
-              strokeLinejoin="round"
-            />
-            <path d="M51 13L54 12.5L51.5 15" stroke="#C83E2B" strokeWidth="1.3" strokeLinecap="round" />
-          </svg>
+          {/* Official Nikon Corporate Logo */}
+          <img
+            src="./assets/friend2/nikon-logo.svg"
+            alt="Nikon 官方标志"
+            className="h-9 w-9 shrink-0 rounded-[2px] border border-[#1C1B19]/25 shadow-[2px_2px_0px_rgba(28,27,25,0.12)]"
+          />
         </div>
       </div>
 
@@ -113,16 +99,21 @@ export function NikonViewfinderScreen({ profile }: NikonViewfinderScreenProps) {
               'linear-gradient(180deg, #DED9CE 0%, #D6D0C4 52%, #CCC5B7 100%)',
           }}
         >
-          {/* Silver top-plate markings */}
+          {/* Silver top-plate markings with official Nikon badge */}
           <div className="mb-1.5 flex items-center justify-between px-0.5">
             <div className="flex items-center gap-1.5">
+              <img
+                src="./assets/friend2/nikon-logo.svg"
+                alt="Nikon"
+                className="h-4 w-4 rounded-[1px] border border-[#1C1B19]/30"
+              />
               <span
                 aria-hidden="true"
                 className="h-1.5 w-1.5 rounded-full"
                 style={{ backgroundColor: isLocked ? '#15803D' : '#C83E2B' }}
               />
-              <span className="editorial-mono text-[8px] font-medium text-[#1C1B19]/80">
-                NIKON Z · OPTICAL FINDER
+              <span className="editorial-mono text-[8px] font-medium text-[#1C1B19]/85">
+                NIKON Z · 取景器
               </span>
             </div>
             <span className="editorial-mono text-[8px] text-[#706B62]">
@@ -314,7 +305,7 @@ export function NikonViewfinderScreen({ profile }: NikonViewfinderScreenProps) {
               exit={{ opacity: 0 }}
               className="text-[11.5px] leading-[1.6] text-[#1C1B19]/75"
             >
-              当前画面失焦中——向右拖动对焦刻度环（或点「自动对焦 AF」）锁定 600mm 焦点查看这张的幕后故事。
+              画面还是虚的——往右滑一下对焦环（或者直接点「自动对焦 AF」），合上焦就能看这张照片背后发生的事。
             </motion.p>
           )}
         </AnimatePresence>

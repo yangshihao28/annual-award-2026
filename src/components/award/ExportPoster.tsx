@@ -131,7 +131,7 @@ export const ExportPoster = forwardRef<HTMLDivElement, ExportPosterProps>(
               <div className="mt-1.5 flex justify-center">
                 <JiaxinLuckyTag
                   label={
-                    isJiaxin ? '2027 OFFER & 加薪++' : '2027 千杯不醉 · 顺遂灿烂'
+                    isJiaxin ? '2027 顺利拿 Offer & 加薪' : '2027 开心自在 · 论箱干杯'
                   }
                   variant="gold"
                 />
@@ -149,7 +149,7 @@ export const ExportPoster = forwardRef<HTMLDivElement, ExportPosterProps>(
             {/* Vermilion Seal */}
             <div className="absolute right-3 bottom-2.5 rotate-[-10deg] rounded-[2px] border border-[#C83E2B] bg-[#FCFBF8] px-2 py-0.5 text-center text-[#C83E2B]">
               <div className="editorial-mono text-[7.5px] font-medium">
-                {isJiaxin ? '2026 CERTIFIED · 加薪++' : '2026 CERTIFIED · 酒神'}
+                {isJiaxin ? '2026 · 祝你加薪' : '2026 · 论箱干杯'}
               </div>
             </div>
           </div>

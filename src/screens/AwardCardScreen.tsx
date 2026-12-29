@@ -96,10 +96,10 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
         idSuffix={`award-${profile.slug}`}
         ringText={
           isJiaxin
-            ? '★ 2027 OFFER 收割机 · 祝你一路持续加薪 · '
-            : '☀ 2027 ENFJ 小太阳 · 宝剑哥千杯不醉 · '
+            ? '★ 2027 顺利拿 Offer · 祝你一路加薪 · '
+            : '☀ 2027 ENFJ 小太阳 · 宝剑哥论箱喝 · '
         }
-        centerTop={isJiaxin ? '加薪' : '☀ 酒神'}
+        centerTop={isJiaxin ? '加薪' : '☀ 论箱'}
         centerBottom="2027"
         color={isJiaxin ? accentGold : '#2F6B4F'}
         size={82}

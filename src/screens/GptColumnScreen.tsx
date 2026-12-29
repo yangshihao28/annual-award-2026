@@ -69,7 +69,7 @@ export function GptColumnScreen({ profile }: GptColumnScreenProps) {
             ANNUAL Q&amp;A COLUMN · TECH SUPPORT DESK
           </span>
           <span className="editorial-mono -rotate-2 rounded-[2px] border border-[#C83E2B] bg-[#C83E2B]/10 px-1.5 py-0.5 text-[8px] text-[#C83E2B]">
-            已盘到包浆 · 改简历/面试
+            改简历 · 问不停
           </span>
         </div>
 
@@ -87,7 +87,7 @@ export function GptColumnScreen({ profile }: GptColumnScreenProps) {
           className="pointer-events-none absolute -top-8 right-2 z-20 flex items-end gap-1"
         >
           <span className="mb-3 -rotate-3 rounded-[2px] border border-[#1C1B19] bg-[#FCFBF8] px-1.5 py-0.5 text-[8px] font-medium text-[#1C1B19] shadow-[1.5px_1.5px_0px_#C83E2B]">
-            赛博外挂 24h
+            随时在线答疑
           </span>
           <RetroBotDoodle className="h-11 w-14" />
         </motion.div>
@@ -176,7 +176,7 @@ export function GptColumnScreen({ profile }: GptColumnScreenProps) {
                             isEditor ? 'text-[#E3C996]' : 'text-[#706B62]'
                           }`}
                         >
-                          {isEditor ? '[我的回执 · 终身售后]' : `[你 · ${msg.time}]`}
+                          {isEditor ? '[我的回复 · 明年继续包售后]' : `[你 · ${msg.time}]`}
                         </span>
                       </div>
                       <p className="mt-1 text-[12px] leading-[1.6]">

@@ -272,21 +272,21 @@ export function PaddockColumnScreen({ profile }: PaddockColumnScreenProps) {
             </p>
           </div>
 
-          {/* Mini Press-Clipped Sweet Couple Snapshot */}
-          <div className="relative w-[90px] shrink-0 rotate-[1.5deg] rounded-[2px] border border-[#1C1B19]/25 bg-[#FCFBF8] p-1 pb-1.5 shadow-[0_4px_12px_rgba(28,27,25,0.09)]">
+          {/* Mini Press-Clipped Sweet Couple Snapshot (Yaqi + Orange-Jacket Pitang!) */}
+          <div className="relative w-[92px] shrink-0 rotate-[1.5deg] rounded-[2px] border border-[#1C1B19]/25 bg-[#FCFBF8] p-1 pb-1.5 shadow-[0_4px_12px_rgba(28,27,25,0.09)]">
             <div className="aspect-[4/3] w-full overflow-hidden bg-[#E3DDD0]">
               <DarkroomImage
-                src="./assets/friend2/chronicle-04.webp"
-                alt="衢州街头狗粮实拍"
+                src="./assets/friend2/paddock-couple.webp"
+                alt="李雅琪与橙色衣服的皮糖同框"
                 aspectLabel="4:3"
-                filenameHint="chronicle-04.webp"
+                filenameHint="paddock-couple.webp"
                 compact
                 hideTopMeta
                 className="h-full w-full"
               />
             </div>
             <span className="editorial-mono mt-1 block text-center text-[6.8px] font-medium text-[#C83E2B]">
-              糖分 999% ★
+              雅琪 &amp; 皮糖 ★
             </span>
           </div>
         </div>

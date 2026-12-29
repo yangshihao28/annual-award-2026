@@ -136,26 +136,33 @@ export function ProfileScreen({ profile }: ProfileScreenProps) {
               borderTopColor: isReal ? '#D48A27' : '#2F6B4F',
             }}
           >
-            {/* ENFJ Energy Meter Strip */}
             <div className="flex items-center justify-between gap-2 border-b border-[rgba(28,27,25,0.12)] pb-2">
               <span
                 className="editorial-mono text-[8.5px] font-semibold"
                 style={{ color: isReal ? '#D48A27' : '#2F6B4F' }}
               >
-                {isReal ? '☀ 小太阳聚会气场 · MAX' : '⚔ 宝剑哥硬核行动派 · MAX'}
+                {isReal ? '☀ 聚会小太阳模式' : '⚔ 尼康同门行动派'}
               </span>
-              <div className="flex items-center gap-0.5" aria-hidden="true">
-                {[0, 1, 2, 3, 4].map((bar) => (
-                  <span
-                    key={bar}
-                    className="block h-2 w-2 rounded-[1px]"
-                    style={{
-                      backgroundColor: isReal ? '#D48A27' : '#2F6B4F',
-                      opacity: 0.45 + bar * 0.13,
-                    }}
-                  />
-                ))}
-              </div>
+              {!isReal ? (
+                <img
+                  src="./assets/friend2/nikon-logo.svg"
+                  alt="Nikon 官方标志"
+                  className="h-5 w-5 rounded-[1px] border border-[#1C1B19]/25"
+                />
+              ) : (
+                <div className="flex items-center gap-0.5" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((bar) => (
+                    <span
+                      key={bar}
+                      className="block h-2 w-2 rounded-[1px]"
+                      style={{
+                        backgroundColor: '#D48A27',
+                        opacity: 0.45 + bar * 0.13,
+                      }}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
 
             <AnimatePresence mode="wait">
@@ -338,7 +345,7 @@ export function ProfileScreen({ profile }: ProfileScreenProps) {
 
         {!isReal && (
           <div className="pointer-events-none absolute -top-5 right-4 flex items-center gap-0.5 text-[#C83E2B]">
-            <span className="text-[9.5px] font-medium">点这看高能反差!</span>
+            <span className="text-[9.5px] font-medium">点这看熟了之后</span>
             <CurvedArrow color="#C83E2B" className="h-5 w-7 rotate-[42deg]" />
           </div>
         )}
@@ -358,14 +365,14 @@ export function ProfileScreen({ profile }: ProfileScreenProps) {
 
           <div className="flex items-center justify-between border-b border-dashed border-[rgba(28,27,25,0.18)] pb-1.5">
             <span className="editorial-mono text-[8.5px] text-[#706B62]">
-              {isReal ? 'MODE B · 熟了之后的浓人真相' : 'MODE A · 我对你的淡人滤镜'}
+              {isReal ? 'MODE B · 熟了之后的真实样子' : 'MODE A · 刚认识那会儿的印象'}
             </span>
             <button
               type="button"
               onClick={() => switchMode(isReal ? 'first' : 'real')}
               className="editorial-mono cursor-pointer text-[9px] font-medium text-[#C83E2B] underline decoration-dashed underline-offset-4"
             >
-              {isReal ? '切回淡人 ↺' : '切换浓人模式 →'}
+              {isReal ? '切回初印象 ↺' : '看看熟了之后 →'}
             </button>
           </div>
 
@@ -488,7 +495,7 @@ export function ProfileScreen({ profile }: ProfileScreenProps) {
                         transition={{ type: 'spring', stiffness: 420, damping: 16, delay: 0.1 }}
                         className="pointer-events-none absolute -top-2.5 -left-3 rounded-[2px] border border-[#C83E2B] bg-[#C83E2B] px-1.5 py-0.5 text-[8.5px] font-bold text-[#FCFBF8] shadow-sm"
                       >
-                        反差拉满!!
+                        完全两副面孔
                       </motion.span>
                     )}
                   </motion.button>
@@ -518,10 +525,10 @@ export function ProfileScreen({ profile }: ProfileScreenProps) {
 
         <div className="relative mt-2.5 flex items-center gap-2 rounded-[2px] border border-dashed border-[#C83E2B]/48 bg-[#C83E2B]/[0.05] px-2.5 py-1.5 -rotate-[0.5deg]">
           <span className="editorial-mono shrink-0 rounded-[1px] bg-[#C83E2B] px-1.5 py-0.5 text-[8px] text-[#FCFBF8]">
-            研途实况
+            近况备注
           </span>
           <span className="text-[10.5px] leading-snug text-[#1C1B19]">
-            看着你一路在实习和求职副本狂奔——祝你 2027 稳拿神仙 Offer 狂「加薪」，水逆退散！
+            这两年看你实习求职连轴转——明年一定顺顺利利拿到好 Offer，一路「加薪」。
           </span>
         </div>
       </div>
