@@ -178,7 +178,7 @@ export function AwardCardScreen({ profile }: AwardCardScreenProps) {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 onClick={() => setPosterUrl(null)}
-                className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[#F6F2EA]/95 px-5 py-6 text-[#1C1B19] backdrop-blur-md"
+                className="fixed inset-0 z-[70] flex flex-col items-center justify-center bg-[#F6F2EA]/[0.985] px-5 py-6 text-[#1C1B19] backdrop-blur-md"
               >
                 <motion.div
                   initial={{ scale: 0.94, opacity: 0 }}

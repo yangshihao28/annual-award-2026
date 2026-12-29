@@ -213,7 +213,7 @@ export function PaddockColumnScreen({ profile }: PaddockColumnScreenProps) {
           {/* Vermilion Stamp slammed after autograph completes */}
           <AnimatePresence>
             {verified && (
-              <div className="pointer-events-none absolute right-14 -bottom-4 z-30">
+              <div className="pointer-events-none absolute right-24 -bottom-4 z-30">
                 <EditorialStamp
                   title={paddock.stampTitle}
                   subtitle={paddock.stampSub}

@@ -310,7 +310,7 @@ export function ContactSheetScreen({ profile }: ContactSheetScreenProps) {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.22 }}
                 onClick={() => setLightboxIndex(null)}
-                className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#F6F2EA]/95 px-4 pt-4 pb-5 text-[#1C1B19] backdrop-blur-md"
+                className="fixed inset-0 z-[70] flex flex-col justify-between bg-[#F6F2EA]/[0.985] px-4 pt-4 pb-5 text-[#1C1B19] backdrop-blur-md"
               >
                 <div
                   onClick={(e) => e.stopPropagation()}

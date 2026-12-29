@@ -312,7 +312,7 @@ export function NikonViewfinderScreen({ profile }: NikonViewfinderScreenProps) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="text-[11.5px] leading-[1.6] text-[#706B62]"
+              className="text-[11.5px] leading-[1.6] text-[#1C1B19]/75"
             >
               当前画面失焦中——向右拖动对焦刻度环（或点「自动对焦 AF」）锁定 600mm 焦点查看这张的幕后故事。
             </motion.p>
